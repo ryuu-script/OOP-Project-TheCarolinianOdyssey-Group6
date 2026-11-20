@@ -5,10 +5,27 @@ const SPEED = 300.0
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var area2d: Area2D = $Area2D
 
+var _clicked := false
+
 func _ready() -> void:
 	print("hello")
-	
+
+# A click is remembered here and handled once in _physics_process. The dialogue box
+# consumes its own clicks, so clicking through dialogue never reaches this function.
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		_clicked = true
+
 func _physics_process(delta: float) -> void:
+	var clicked := _clicked
+	_clicked = false
+
+	# Stand still while a dialogue is open.
+	if Dialogue.is_active:
+		velocity = Vector2.ZERO
+		animated_sprite.play("idle")
+		return
+
 	# Direction inputs
 	var direction := Input.get_axis("ui_left", "ui_right")
 	var direction_y := Input.get_axis("ui_up", "ui_down")
@@ -37,6 +54,8 @@ func _physics_process(delta: float) -> void:
 		if x != self:
 			if "timer" in x and x.timer != null:
 				x.timer.start(1)
-			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-				if x.has_method("change_scene"):
-					x.change_scene()
+			if clicked:
+				if x.has_method("interact"):
+					x.interact()  # NPCs (professors, later the others)
+				elif x.has_method("change_scene"):
+					x.change_scene()  # building doors and exits

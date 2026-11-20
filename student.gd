@@ -1,18 +1,89 @@
-extends ProgressBar
+class_name Student
+extends Character
+## The player's character. Adds levels and the stat point system on top of Character.
+##
+## INHERITANCE:  extends Character.
+## POLYMORPHISM: implements get_attack_damage() its own way (see Professor and Dean).
 
-var health = 2
-var strength = 5
-var attack = 5
+enum Stat { HEALTH, STRENGTH, INTELLIGENCE }
 
-var hp = health * 5
-var critdmg = strength * 3
+const MAX_LEVEL := 5
+const STARTING_POINTS := 10  # to be tuned after a few test games
+const POINTS_PER_ARC := 5
+const HP_PER_POINT := 5
 
- 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+var level := 1
+var skill_points := STARTING_POINTS
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _init(p_name: String = "Student") -> void:
+	super(p_name, 50, 5, 5)
+
+
+func get_attack_damage() -> int:
+	return _standard_attack()
+
+
+## Called when the player finishes a story arc: next level and 5 more skill points.
+func complete_arc() -> bool:
+	if level >= MAX_LEVEL:
+		return false
+	level += 1
+	skill_points += POINTS_PER_ARC
+	return true
+
+
+## Spends one skill point on any stat. Returns false if there are no points left.
+## Used for the 10 starting points and the points earned per arc.
+func allocate_point(stat: Stat) -> bool:
+	if skill_points <= 0:
+		return false
+	skill_points -= 1
+	match stat:
+		Stat.HEALTH:
+			add_max_hp(HP_PER_POINT)
+		Stat.STRENGTH:
+			_strength += 1
+		Stat.INTELLIGENCE:
+			_intelligence += 1
+	return true
+
+
+## Permanent HP buff (burger stall).
+func add_max_hp(amount: int) -> void:
+	_max_hp += amount
+	hp += amount
+
+
+## Temporary strength buff (coffee stall). Replaces any current strength buff.
+func add_strength_buff(amount: int, battles: int) -> void:
+	add_effect(StatusEffect.new(StatusEffect.Kind.STRENGTH, amount, battles, true, "Coffee"))
+
+
+## Temporary intelligence buff (library book). Does not stack, it replaces.
+func add_intelligence_buff(amount: int, battles: int) -> void:
+	add_effect(StatusEffect.new(StatusEffect.Kind.INTELLIGENCE, amount, battles, true, "Sugar"))
+
+
+## Snapshot used by the checkpoint (and later by save files). Temporary buffs are not saved.
+func to_dict() -> Dictionary:
+	return {
+		"name": display_name,
+		"level": level,
+		"skill_points": skill_points,
+		"max_hp": _max_hp,
+		"hp": _hp,
+		"strength": _strength,
+		"intelligence": _intelligence,
+	}
+
+
+func from_dict(data: Dictionary) -> void:
+	display_name = data["name"]
+	level = data["level"]
+	skill_points = data["skill_points"]
+	_max_hp = data["max_hp"]
+	_strength = data["strength"]
+	_intelligence = data["intelligence"]
+	clear_effects()
+	hp = data["hp"]

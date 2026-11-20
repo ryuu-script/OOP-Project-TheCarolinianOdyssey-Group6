@@ -11,8 +11,15 @@ config_version=5
 [application]
 
 config/name="OOP"
+run/main_scene="res://stat_allocation.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameState="*res://game_state.gd"
+Dialogue="*res://dialogue.gd"
+StatusHUD="*res://status_hud.gd"
 
 [display]
 

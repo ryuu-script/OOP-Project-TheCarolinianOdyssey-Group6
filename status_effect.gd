@@ -5,17 +5,20 @@ extends RefCounted
 ## Used by the cafeteria buffs (last N battles) and by in-battle effects (last N turns).
 ## The buff icons and the status screen both read from this one class.
 
-enum Kind { STRENGTH, INTELLIGENCE, ATTACK_DAMAGE }
+## GUARD: amount is the percent by which the next hit taken is reduced.
+enum Kind { STRENGTH, INTELLIGENCE, ATTACK_DAMAGE, GUARD }
 
 const SHORT_NAMES := {
 	Kind.STRENGTH: "STR",
 	Kind.INTELLIGENCE: "INT",
 	Kind.ATTACK_DAMAGE: "ATK",
+	Kind.GUARD: "GUARD",
 }
 const LONG_NAMES := {
 	Kind.STRENGTH: "Strength",
 	Kind.INTELLIGENCE: "Intelligence",
 	Kind.ATTACK_DAMAGE: "Attack damage",
+	Kind.GUARD: "Guard",
 }
 
 var kind: Kind
@@ -49,6 +52,8 @@ func tick() -> bool:
 
 ## Short text for the icon, e.g. "STR+3".
 func short_text() -> String:
+	if kind == Kind.GUARD:
+		return "GUARD"
 	return "%s%+d" % [SHORT_NAMES[kind], amount]
 
 
@@ -65,4 +70,6 @@ func describe() -> String:
 	var time := "until the battle ends"
 	if remaining >= 0:
 		time = "%d %s%s left" % [remaining, unit, "" if remaining == 1 else "s"]
+	if kind == Kind.GUARD:
+		return "Guard: the next hit taken is reduced by %d%% (%s)" % [amount, time]
 	return "%+d %s (%s)" % [amount, LONG_NAMES[kind], time]

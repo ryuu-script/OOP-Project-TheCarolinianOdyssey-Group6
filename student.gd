@@ -24,6 +24,22 @@ func get_attack_damage() -> int:
 	return _standard_attack()
 
 
+## Fresh Move objects for a battle (cooldowns and uses start over each battle).
+## Moves unlock with level, so finishing story arcs gives the player new options:
+##   Level 1: Attack, Block      Level 2: Heavy Strike
+##   Level 3: Focus              Level 4: Rest
+## unlock_all is only for debug testing.
+func create_moves(unlock_all := false) -> Array[Move]:
+	var moves: Array[Move] = [DamageMove.new("Attack"), BlockMove.new()]
+	if level >= 2 or unlock_all:
+		moves.append(DamageMove.new("Heavy Strike", 2.0, 3))
+	if level >= 3 or unlock_all:
+		moves.append(FocusMove.new())
+	if level >= 4 or unlock_all:
+		moves.append(RestMove.new("Rest", 15, 1))
+	return moves
+
+
 ## Called when the player finishes a story arc: next level and 5 more skill points.
 func complete_arc() -> bool:
 	if level >= MAX_LEVEL:

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="OOP"
-run/main_scene="res://stat_allocation.tscn"
+run/main_scene="res://name_entry.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

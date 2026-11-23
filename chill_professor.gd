@@ -1,6 +1,11 @@
 class_name ChillProfessor
 extends Professor
-## Lowest HP of the three professor types.
+## Lowest HP of the three types. Unpredictable but gentle: mostly plain lectures,
+## sometimes a weak pop quiz, sometimes a coffee break that heals a little.
+
+var _lecture := DamageMove.new("Lecture")
+var _pop_quiz := DamageMove.new("Pop Quiz", 0.6)
+var _coffee_break := RestMove.new("Coffee Break", 4, 0)
 
 
 func _init(p_name: String = "Chill Professor") -> void:
@@ -9,3 +14,13 @@ func _init(p_name: String = "Chill Professor") -> void:
 
 func get_class_label() -> String:
 	return "chill"
+
+
+# Random pattern (the other professors follow a fixed cycle).
+func choose_move() -> Move:
+	var roll := randi_range(1, 100)
+	if roll <= 20:
+		return _pop_quiz
+	if roll <= 35:
+		return _coffee_break
+	return _lecture

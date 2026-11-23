@@ -11,6 +11,7 @@ signal game_completed
 const CAMPUS_SCENE := "res://node_2d.tscn"
 const BATTLE_SCENE := "res://battle_scene.tscn"
 const ALLOCATION_SCENE := "res://stat_allocation.tscn"
+const NAME_ENTRY_SCENE := "res://name_entry.tscn"
 const DEAN_OPPONENT := 3  # index of the Dean in control.gd's opponent list
 const ACTIONS_PER_DAY := 3  # placeholder: how many actions make a day pass
 
@@ -152,6 +153,7 @@ func finish_battle(won: bool) -> void:
 		get_tree().change_scene_to_file(CAMPUS_SCENE)
 		return
 	student.end_battle()
+	student.heal(student.max_hp)  # winning a fight restores full health
 	if opponent_type == DEAN_OPPONENT:
 		game_completed.emit()
 		get_tree().change_scene_to_file(CAMPUS_SCENE)

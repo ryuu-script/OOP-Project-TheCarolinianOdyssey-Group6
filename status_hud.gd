@@ -4,8 +4,8 @@ extends CanvasLayer
 ## - A small strip in the top-right corner: the current day and a [Tab] hint.
 ## - Press Tab to open the full status panel (HP, STR, INT, skill points, buffs).
 ##   Tab or Esc closes it.
-## It only reads GameState; it never changes anything. Hidden in battles and on the
-## stat allocation screen, which show their own numbers.
+## It only reads GameState; it never changes anything. Hidden in battles, on the
+## name entry and stat allocation screens, which show their own numbers.
 
 const BG := Color(0.05, 0.15, 0.08, 0.9)
 const GOLD := Color(0.85, 0.7, 0.2)
@@ -53,7 +53,7 @@ func _is_hidden_scene() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return true
-	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE]
+	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE, GameState.NAME_ENTRY_SCENE]
 
 
 func _status_text(student: Student) -> String:

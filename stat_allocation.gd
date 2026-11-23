@@ -123,7 +123,11 @@ func _build_ui() -> void:
 		_plus_buttons.append(plus)
 
 	var hint := Label.new()
-	hint.text = "Each point of Health gives +%d max HP. Strength and Intelligence give +1." % Student.HP_PER_POINT
+	hint.text = "\n".join([
+		"Health: +%d max HP per point." % Student.HP_PER_POINT,
+		"Strength: +1 attack damage per point, and +3% chance of a bonus hit.",
+		"Intelligence: +1% chance to block a hit completely and +2% chance to halve it.",
+	])
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 14)
 	column.add_child(hint)

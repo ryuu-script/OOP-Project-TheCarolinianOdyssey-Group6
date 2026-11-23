@@ -213,37 +213,36 @@ position = Vector2(582, 346)
 position = Vector2(60, 51)
 shape = SubResource("RectangleShape2D_op1xx")
 
-[node name="Exit" type="Area2D" parent="."]
+[node name="Exit" type="Area2D" parent="." unique_id=1776514426]
 position = Vector2(582, 440)
 script = ExtResource("6_exit")
 building_name = "Exit to Campus"
 scene_name = "res://node_2d.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=628210811]
 shape = SubResource("CircleShape2D_exit")
 
-[node name="Label" type="Label" parent="Exit"]
+[node name="Label" type="Label" parent="Exit" unique_id=1099792053]
 offset_left = -19.0
 offset_top = 6.0
 offset_right = 21.0
 offset_bottom = 29.0
 
-[node name="Timer" type="Timer" parent="Exit"]
+[node name="Timer" type="Timer" parent="Exit" unique_id=1630320905]
 one_shot = true
 
-[node name="Professor" parent="." instance=ExtResource("7_prof")]
+[node name="Professor" parent="." unique_id=1097317892 instance=ExtResource("7_prof")]
 position = Vector2(450, 346)
 professor_name = "Prof. Chill"
-opponent_type = 0
+opponent_type = 1
 
-[node name="Cafeteria" parent="." instance=ExtResource("8_npc")]
+[node name="Cafeteria" parent="." unique_id=2049961453 instance=ExtResource("8_npc")]
 position = Vector2(250, 260)
-kind = 0
 
-[node name="Secretary" parent="." instance=ExtResource("8_npc")]
+[node name="Secretary" parent="." unique_id=1613539935 instance=ExtResource("8_npc")]
 position = Vector2(250, 400)
 kind = 2
 
-[node name="ITCoordinator" parent="." instance=ExtResource("8_npc")]
+[node name="ITCoordinator" parent="." unique_id=1297338347 instance=ExtResource("8_npc")]
 position = Vector2(700, 260)
 kind = 3

@@ -1,6 +1,7 @@
 class_name TerrorProfessor
 extends Professor
 ## Highest HP and stats of the regular professors. The Dean extends this class.
+## Pattern: a normal hit, then a wind-up turn, then a huge final exam.
 
 const BASE_HP := 80
 const BASE_STRENGTH := 8
@@ -15,6 +16,11 @@ func _init(p_name: String = "Terror Professor", hp_scale: float = 1.0, stat_scal
 		roundi(BASE_STRENGTH * stat_scale),
 		roundi(BASE_INTELLIGENCE * stat_scale)
 	)
+	_pattern = [
+		DamageMove.new("Interrogation"),
+		WindUpMove.new("Preparing the Final Exam"),
+		DamageMove.new("Final Exam", 2.5),
+	]
 
 
 func get_class_label() -> String:

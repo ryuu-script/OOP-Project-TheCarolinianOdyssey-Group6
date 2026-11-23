@@ -107,6 +107,19 @@ func end_battle() -> void:
 		effects_changed.emit()
 
 
+# A Guard effect (Block move) reduces the next hit that actually lands, then is used up.
+func _apply_guard(amount: int) -> int:
+	if amount <= 0:
+		return amount
+	for i in range(_effects.size() - 1, -1, -1):
+		if _effects[i].kind == StatusEffect.Kind.GUARD:
+			var percent := _effects[i].amount
+			_effects.remove_at(i)
+			effects_changed.emit()
+			return roundi(amount * (100 - percent) / 100.0)
+	return amount
+
+
 func _effect_total(kind: StatusEffect.Kind) -> int:
 	var total := 0
 	for effect in _effects:
@@ -130,7 +143,7 @@ func lose_hp(amount: int) -> void:
 
 ## Applies an incoming attack. Returns the damage actually taken (0 = nullified).
 func take_damage(amount: int) -> int:
-	var dealt := _mitigate(amount)
+	var dealt := _apply_guard(_mitigate(amount))
 	hp -= dealt
 	return dealt
 

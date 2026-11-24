@@ -1,14 +1,22 @@
 extends Control
-## Battle controller. It owns no stats: it connects the UI to two Character objects.
+## Battle controller. It owns no stats: it connects the UI to Character objects.
 ##
 ## The Student comes from GameState, so HP and buffs carry over between battles.
-## POLYMORPHISM: the professor can be a Chill/Strict/Terror professor or the Dean,
-## and every button is a Move. This script only calls Professor and Move methods and
+## Normal fights have one enemy. The Dean fight has the Dean plus two security guards.
+## The first enemy in the list is the main one: the battle is won when they are defeated.
+##
+## POLYMORPHISM: enemies can be any Enemy (Chill/Strict/Terror professor, Dean, guard)
+## and every button is a Move. This script only calls Enemy and Move methods and
 ## never checks which kind it got.
 
 # Pick an opponent here to test a battle without going through the game.
 # "From game" uses GameState.opponent_type, which professor_npc.gd sets.
+# "Dean" also brings the two guards.
 @export_enum("From game", "Chill", "Strict", "Terror", "Dean") var test_opponent: int = 0
+
+const GUARD_NAMES := ["Guard A", "Guard B"]
+const SIDE_PANEL_X := 530.0  # where the extra enemies' bars go
+const SIDE_PANEL_SPACING := 105.0
 
 @onready var student_bar: ProgressBar = $student
 @onready var teacher_bar: ProgressBar = $teacher
@@ -18,13 +26,18 @@ extends Control
 @onready var timer: Timer = $Timer
 
 var student: Student
-var professor: Professor
+var enemies: Array[Enemy] = []
 var moves: Array[Move] = []
 
+var _target: Enemy  # who the student's attacks hit
+var _enemy_index := 0  # next enemy to act in the current round
+var _name_labels: Array[Label] = []
+var _intent_labels: Array[Label] = []
 var _move_row: HBoxContainer
 var _move_buttons: Array[Button] = []
+var _target_buttons: Array[Button] = []
+var _debug_row: HBoxContainer
 var _debug_buttons: Array[Button] = []
-var _intent_label: Label
 var _debug_unlock_all := false
 var _player_turn := false  # academic staff always attack first
 var _battle_over := false
@@ -32,44 +45,97 @@ var _battle_over := false
 
 func _ready() -> void:
 	student = GameState.student
-	professor = _create_opponent()
+	enemies = _create_enemies()
+	_target = enemies[0]
 
 	_bind_bar(student_bar, student)
-	_bind_bar(teacher_bar, professor)
-	_add_buff_bar(student_bar, student)
-	_add_buff_bar(teacher_bar, professor)
+	_add_buff_bar(student_bar.offset_left, student_bar.offset_bottom, student)
+	for i in enemies.size():
+		_build_enemy_panel(i)
 
 	attack_button.visible = false
 	block_button.visible = false
-	_build_intent_label()
 	_build_move_row()
 	_rebuild_moves()
-	if OS.is_debug_build():
-		_add_debug_buttons()
+	_build_target_row()
+	_add_debug_buttons()
+	GameState.debug_mode_changed.connect(_on_debug_mode_changed)
 
-	timer.timeout.connect(_on_professor_turn)
+	timer.timeout.connect(_on_enemy_step)
 
-	# The professor moves first: the player's buttons stay locked until their turn is over.
-	professor.plan_next_move()
-	_update_intent()
-	label.text = "%s challenges you!" % professor.display_name
+	# The enemies move first: the player's buttons stay locked until their turns are over.
+	for enemy in enemies:
+		enemy.plan_next_move()
+	_update_intents()
+	label.text = _challenge_text()
+	_enemy_index = 0
 	timer.start(1.0)
 
 
-func _create_opponent() -> Professor:
+func _create_enemies() -> Array[Enemy]:
 	var type: int = GameState.opponent_type if test_opponent == 0 else test_opponent - 1
+	var list: Array[Enemy] = []
 	match type:
 		1:
-			return StrictProfessor.new()
+			list.append(StrictProfessor.new())
 		2:
-			return TerrorProfessor.new()
+			list.append(TerrorProfessor.new())
 		3:
-			return Dean.new()
+			list.append(Dean.new())
+			# In the Dean fight the security guards become fighters.
+			for guard_name in GUARD_NAMES:
+				list.append(SecurityGuard.new().to_fighter(guard_name))
 		_:
-			return ChillProfessor.new()
+			list.append(ChillProfessor.new())
+	return list
 
 
-# --- Bars and icons -----------------------------------------------------------
+func _challenge_text() -> String:
+	if enemies.size() == 1:
+		return "%s challenges you!" % enemies[0].display_name
+	return "%s and the guards come for you!" % enemies[0].display_name
+
+
+# --- Enemy panels: name, HP bar, buff icons, next move ---------------------------
+
+func _build_enemy_panel(index: int) -> void:
+	var enemy := enemies[index]
+	# The first enemy uses the bar from the scene, the others get their own bar on the right.
+	var bar := teacher_bar
+	var origin := Vector2(teacher_bar.offset_left, teacher_bar.offset_top)
+	if index > 0:
+		origin = Vector2(SIDE_PANEL_X, teacher_bar.offset_top + (index - 1) * SIDE_PANEL_SPACING)
+		bar = ProgressBar.new()
+		bar.position = origin
+		bar.custom_minimum_size = Vector2(253, 27)
+		add_child(bar)
+	_bind_bar(bar, enemy)
+
+	var name_label := Label.new()
+	name_label.text = enemy.display_name
+	name_label.position = origin + Vector2(0, -21)
+	add_child(name_label)
+	_name_labels.append(name_label)
+
+	_add_buff_bar(origin.x, origin.y + 27, enemy)
+
+	var intent := Label.new()
+	intent.position = origin + Vector2(0, 55)
+	intent.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
+	add_child(intent)
+	_intent_labels.append(intent)
+
+
+# Shows what each enemy will do next, so the player can plan (Block, Rest...).
+func _update_intents() -> void:
+	for i in enemies.size():
+		if enemies[i].is_defeated():
+			_intent_labels[i].text = "Defeated"
+			_intent_labels[i].modulate = Color(1, 1, 1, 0.5)
+			_name_labels[i].modulate = Color(1, 1, 1, 0.5)
+		else:
+			_intent_labels[i].text = "Next: %s" % enemies[i].next_move.intent_text()
+
 
 # Shows the character's HP on a ProgressBar and keeps it updated through the signal.
 func _bind_bar(bar: ProgressBar, fighter: Character) -> void:
@@ -85,24 +151,12 @@ func _on_hp_changed(current: int, maximum: int, bar: ProgressBar) -> void:
 	bar.value = current
 
 
-# Puts a row of buff icons right under a HP bar.
-func _add_buff_bar(anchor: ProgressBar, fighter: Character) -> void:
+# Puts a row of buff icons at the given position (just under a HP bar).
+func _add_buff_bar(x: float, bottom: float, fighter: Character) -> void:
 	var buffs := BuffBar.new()
 	add_child(buffs)
-	buffs.position = Vector2(anchor.offset_left, anchor.offset_bottom + 3)
+	buffs.position = Vector2(x, bottom + 3)
 	buffs.bind(fighter)
-
-
-# Shows what the professor will do next, so the player can plan (Block, Rest...).
-func _build_intent_label() -> void:
-	_intent_label = Label.new()
-	_intent_label.position = Vector2(teacher_bar.offset_left, teacher_bar.offset_bottom + 28)
-	_intent_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
-	add_child(_intent_label)
-
-
-func _update_intent() -> void:
-	_intent_label.text = "Next: %s" % professor.next_move.intent_text()
 
 
 # --- The player's moves ---------------------------------------------------------
@@ -130,6 +184,48 @@ func _rebuild_moves() -> void:
 	_refresh_buttons()
 
 
+# "Target:" buttons, only when there is more than one enemy.
+func _build_target_row() -> void:
+	if enemies.size() < 2:
+		return
+	var row := HBoxContainer.new()
+	row.position = Vector2(7, 330)
+	row.add_theme_constant_override("separation", 6)
+	add_child(row)
+
+	var title := Label.new()
+	title.text = "Target:"
+	row.add_child(title)
+
+	var group := ButtonGroup.new()
+	for enemy in enemies:
+		var button := Button.new()
+		button.text = enemy.display_name
+		button.toggle_mode = true
+		button.button_group = group
+		button.pressed.connect(_select_target.bind(enemy))
+		row.add_child(button)
+		_target_buttons.append(button)
+	_refresh_targets()
+
+
+func _select_target(enemy: Enemy) -> void:
+	_target = enemy
+	_refresh_targets()
+
+
+# Keeps the target valid (a defeated enemy can't be targeted) and the buttons in sync.
+func _refresh_targets() -> void:
+	if _target.is_defeated():
+		for enemy in enemies:
+			if not enemy.is_defeated():
+				_target = enemy
+				break
+	for i in _target_buttons.size():
+		_target_buttons[i].disabled = enemies[i].is_defeated()
+		_target_buttons[i].set_pressed_no_signal(enemies[i] == _target)
+
+
 func _refresh_buttons() -> void:
 	var can_act := _player_turn and not _battle_over
 	for i in moves.size():
@@ -148,46 +244,74 @@ func _on_move_pressed(move: Move) -> void:
 	if not _player_turn or _battle_over or not move.is_ready():
 		return
 
-	label.text = move.perform(student, professor)
+	label.text = move.perform(student, _target)
 
-	if professor.is_defeated():
+	# Beating the main enemy ends the fight (any guards back off).
+	if enemies[0].is_defeated():
+		_update_intents()
 		_end_battle(true)
 		return
+
+	_refresh_targets()
+	_update_intents()
 
 	# End of the player's turn: turn effects and cooldowns count down.
 	student.end_turn()
 	for m in moves:
 		m.tick_cooldown()
 	_set_player_turn(false)
+	_enemy_index = 0
 	timer.start(1.0)
 
 
-func _on_professor_turn() -> void:
+# --- Enemy turns: one enemy per timer tick, then it is the player's turn ---------
+
+# Index of the next enemy that can still act this round, or -1 if everyone has acted.
+func _next_actor() -> int:
+	for i in range(_enemy_index, enemies.size()):
+		if not enemies[i].is_defeated():
+			return i
+	return -1
+
+
+func _on_enemy_step() -> void:
 	if _battle_over:
 		return
 
-	label.text = professor.take_turn(student)
+	var index := _next_actor()
+	if index == -1:
+		_set_player_turn(true)
+		return
+
+	var enemy := enemies[index]
+	label.text = enemy.take_turn(student)
 
 	if student.is_defeated():
 		_end_battle(false)
 		return
 
-	professor.end_turn()
-	_update_intent()
-	_set_player_turn(true)
+	enemy.end_turn()
+	_update_intents()
+	_enemy_index = index + 1
+	if _next_actor() == -1:
+		_set_player_turn(true)
+	else:
+		timer.start(1.0)
 
 
-# --- Debug buttons (only when running from the editor) --------------------------
+# --- Debug buttons (hidden until the ` key turns debug mode on) -------------------
 
 func _add_debug_buttons() -> void:
-	var row := HBoxContainer.new()
+	_debug_row = HBoxContainer.new()
+	var row := _debug_row
 	row.position = Vector2(7, 292)
 	row.add_theme_constant_override("separation", 6)
+	row.visible = GameState.debug_mode
 	add_child(row)
 
 	var power := Button.new()
 	power.text = "debug +1000"
-	power.tooltip_text = "Free action: your attack +1000, the enemy's attack -1000."
+	power.tooltip_text = "Free action: your attack +1000, every enemy's attack -1000."
 	power.pressed.connect(_on_debug_power)
 	row.add_child(power)
 
@@ -201,12 +325,17 @@ func _add_debug_buttons() -> void:
 	_refresh_buttons()
 
 
+func _on_debug_mode_changed(enabled: bool) -> void:
+	_debug_row.visible = enabled
+
+
 func _on_debug_power() -> void:
 	if not _player_turn or _battle_over:
 		return
 	student.add_effect(StatusEffect.new(StatusEffect.Kind.ATTACK_DAMAGE, 1000, -1, false, "Debug"))
-	professor.add_effect(StatusEffect.new(StatusEffect.Kind.ATTACK_DAMAGE, -1000, -1, false, "Debug"))
-	label.text = "DEBUG: your attack +1000, enemy attack -1000. Your turn continues."
+	for enemy in enemies:
+		enemy.add_effect(StatusEffect.new(StatusEffect.Kind.ATTACK_DAMAGE, -1000, -1, false, "Debug"))
+	label.text = "DEBUG: your attack +1000, enemy attacks -1000. Your turn continues."
 
 
 func _on_debug_unlock() -> void:
@@ -223,7 +352,7 @@ func _end_battle(won: bool) -> void:
 	_battle_over = true
 	_refresh_buttons()
 	if won:
-		label.text = "%s gives in. You win!" % professor.display_name
+		label.text = "%s gives in. You win!" % enemies[0].display_name
 	else:
 		label.text = "You collapsed. Game over."
 	# Short pause so the result can be read, then GameState decides where to go next.

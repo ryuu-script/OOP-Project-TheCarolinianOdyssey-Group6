@@ -234,7 +234,7 @@ one_shot = true
 [node name="Professor" parent="." unique_id=1097317892 instance=ExtResource("7_prof")]
 position = Vector2(450, 346)
 professor_name = "Prof. Chill"
-opponent_type = 1
+opponent_type = 3
 
 [node name="Cafeteria" parent="." unique_id=2049961453 instance=ExtResource("8_npc")]
 position = Vector2(250, 260)

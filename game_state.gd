@@ -7,6 +7,7 @@ extends Node
 
 signal day_advanced(day: int)
 signal game_completed
+signal debug_mode_changed(enabled: bool)
 
 const CAMPUS_SCENE := "res://node_2d.tscn"
 const BATTLE_SCENE := "res://battle_scene.tscn"
@@ -25,6 +26,7 @@ var actions_today := 0
 var final_battle_accepted := false
 var opponent_type := 0  # read by the battle scene
 var allocation_next_scene := CAMPUS_SCENE  # where the allocation screen goes after Confirm
+var debug_mode := false  # toggled with the ` key; shows the debug buttons in battle
 
 var _return_scene := CAMPUS_SCENE
 var _seen := {}  # keys already used by first_time()
@@ -33,6 +35,17 @@ var _checkpoint := {}
 
 func _ready() -> void:
 	new_game(player_name)
+
+
+# Press ` (the backtick key, left of 1) anywhere to turn debug mode on or off.
+func _input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode == KEY_QUOTELEFT:
+		debug_mode = not debug_mode
+		debug_mode_changed.emit(debug_mode)
+		get_viewport().set_input_as_handled()
 
 
 func new_game(p_name: String) -> void:

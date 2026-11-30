@@ -24,6 +24,12 @@ func should_eject() -> bool:
 	return false
 
 
+## True if finishing this conversation ends the current story arc.
+## Only the course coordinators override this (end of Arc 1).
+func finishes_arc() -> bool:
+	return false
+
+
 ## One line of dialogue spoken by this NPC.
 func _line(text: String) -> Dictionary:
 	return {"speaker": display_name, "text": text, "portrait": portrait_path}

@@ -2,22 +2,27 @@ extends CanvasLayer
 ## Dialogue system: a portrait on the left and a full-width chatbox along the bottom.
 ## Registered as the "Dialogue" autoload (see [autoload] in project.godot).
 ##
-## Usage from any script:
+## Usage from any script (the Story helpers build these entries for you):
 ##   await Dialogue.play([
 ##       {"speaker": "Coordinator", "text": "Hi, what's your name?", "portrait": "res://assets/portraits/coordinator.png"},
-##       {"speaker": "Coordinator", "text": "Nice to meet you, {player}."},
+##       {"narration": "The coordinator begins typing."},
+##       {"choice": ["Yes", "No"], "branches": [[...], [...]], "id": "some_choice"},
 ##   ])
 ##
 ## - "portrait" is optional. If it is missing or the file doesn't exist, the portrait is hidden.
-## - "{player}" is replaced with the player's name.
+## - {player}/{player_name} become the player's name, {course}/{chosen_course} their course.
 ## - Click or press Space/Enter to show the full line, then to go to the next one.
+## - Choices: click an answer or press its number key. The player says the answer,
+##   then that branch plays, then the lines after the choice continue.
 ## - The player can't move while is_active is true.
 
 signal finished
+signal choice_made(id: String, index: int)
 
 const CHARS_PER_SECOND := 45.0
-const BOX_HEIGHT := 200.0
+const BOX_HEIGHT := 220.0
 const PORTRAIT_SIZE := 160.0
+const NARRATION_COLOR := "#cfc6a3"
 
 var is_active := false
 
@@ -25,11 +30,13 @@ var _panel: PanelContainer
 var _portrait: TextureRect
 var _name_label: Label
 var _text_label: RichTextLabel
+var _choice_box: VBoxContainer
 var _hint_label: Label
 
 var _lines: Array = []
 var _index := 0
 var _typing := false
+var _choosing := false
 var _tween: Tween
 
 
@@ -44,7 +51,7 @@ func play(lines: Array) -> void:
 	if is_active or lines.is_empty():
 		return
 	is_active = true
-	_lines = lines
+	_lines = lines.duplicate()
 	_index = 0
 	_panel.visible = true
 	_show_line()
@@ -54,6 +61,15 @@ func play(lines: Array) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_active:
 		return
+	if _choosing:
+		# Mouse clicks go to the answer buttons; number keys pick an answer.
+		var key := event as InputEventKey
+		if key != null and key.pressed and not key.echo:
+			var number := key.keycode - KEY_1
+			if number >= 0 and number < _choice_box.get_child_count():
+				_pick(number)
+				get_viewport().set_input_as_handled()
+		return
 	var clicked: bool = event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	if clicked or event.is_action_pressed("ui_accept"):
 		_advance()
@@ -62,10 +78,21 @@ func _input(event: InputEvent) -> void:
 
 func _show_line() -> void:
 	var line: Dictionary = _lines[_index]
-	_name_label.text = _fill(str(line.get("speaker", "")))
-	_set_portrait(str(line.get("portrait", "")))
-	_text_label.text = _fill(str(line.get("text", "")))
+	if line.has("choice"):
+		_show_choice(line)
+		return
+	if line.has("narration"):
+		_name_label.text = ""
+		_set_portrait("")
+		_text_label.text = "[i][color=%s]%s[/color][/i]" % [NARRATION_COLOR, _fill(str(line["narration"]))]
+	else:
+		_name_label.text = _fill(str(line.get("speaker", "")))
+		_set_portrait(str(line.get("portrait", "")))
+		_text_label.text = _fill(str(line.get("text", "")))
+	_text_label.visible = true
+	_choice_box.visible = false
 	_text_label.visible_ratio = 0.0
+	_hint_label.text = "Click or press Space"
 	_hint_label.visible = false
 	_typing = true
 	if _tween != null:
@@ -88,6 +115,10 @@ func _advance() -> void:
 		_text_label.visible_ratio = 1.0
 		_on_typing_done()
 		return
+	_next()
+
+
+func _next() -> void:
 	_index += 1
 	if _index >= _lines.size():
 		_close()
@@ -95,15 +126,68 @@ func _advance() -> void:
 		_show_line()
 
 
+# --- Choices -------------------------------------------------------------------
+
+func _show_choice(line: Dictionary) -> void:
+	_choosing = true
+	_typing = false
+	_name_label.text = _fill("{player}")
+	_set_portrait("")
+	_text_label.visible = false
+	for child in _choice_box.get_children():
+		_choice_box.remove_child(child)
+		child.queue_free()
+	var options: Array = line["choice"]
+	for i in options.size():
+		var button := Button.new()
+		button.text = "%d.  %s" % [i + 1, _fill(str(options[i]))]
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		button.focus_mode = Control.FOCUS_NONE  # so Space can't pick an answer by accident
+		button.add_theme_font_size_override("font_size", 16)
+		button.pressed.connect(_pick.bind(i))
+		_choice_box.add_child(button)
+	_choice_box.visible = true
+	_hint_label.text = "Click an answer or press 1-%d" % options.size()
+	_hint_label.visible = true
+
+
+func _pick(index: int) -> void:
+	if not _choosing:
+		return
+	_choosing = false
+	var line: Dictionary = _lines[_index]
+	var options: Array = line["choice"]
+	var branches: Array = line.get("branches", [])
+	var id := str(line.get("id", ""))
+	if id != "":
+		GameState.record_choice(id, index)
+	choice_made.emit(id, index)
+
+	# Replace the choice with: the player saying the answer, then that branch.
+	var inserted: Array = [Story.me(str(options[index]))]
+	if index < branches.size():
+		inserted.append_array(branches[index])
+	var before := _lines.slice(0, _index)
+	var after := _lines.slice(_index + 1)
+	_lines = before + inserted + after
+	_show_line()
+
+
 func _close() -> void:
 	_panel.visible = false
+	_choice_box.visible = false
 	is_active = false
+	_choosing = false
 	_lines = []
 	finished.emit()
 
 
 func _fill(text: String) -> String:
-	return text.replace("{player}", GameState.player_name)
+	var course := GameState.course_name()
+	text = text.replace("{player_name}", GameState.player_name)
+	text = text.replace("{player}", GameState.player_name)
+	text = text.replace("{chosen_course}", course)
+	return text.replace("{course}", course)
 
 
 func _set_portrait(path: String) -> void:
@@ -161,7 +245,14 @@ func _build_ui() -> void:
 	_text_label.scroll_active = false
 	_text_label.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_text_label.add_theme_font_size_override("normal_font_size", 22)
+	_text_label.add_theme_font_size_override("italics_font_size", 22)
 	column.add_child(_text_label)
+
+	_choice_box = VBoxContainer.new()
+	_choice_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_choice_box.add_theme_constant_override("separation", 2)
+	_choice_box.visible = false
+	column.add_child(_choice_box)
 
 	_hint_label = Label.new()
 	_hint_label.text = "Click or press Space"

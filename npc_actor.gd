@@ -6,10 +6,11 @@ extends Area2D
 ## hold the behaviour. The scene never cares which kind it has: it just calls
 ## interact() on whatever NPC it built, which is polymorphism.
 
-enum Kind { CAFETERIA, SECURITY_GUARD, SECRETARY, IT_COORDINATOR, CS_COORDINATOR, IS_COORDINATOR }
+## COURSE_COORDINATOR becomes the IT, CS or IS coordinator, whichever course the player picked.
+enum Kind { CAFETERIA, SECURITY_GUARD, SECRETARY, IT_COORDINATOR, CS_COORDINATOR, IS_COORDINATOR, COURSE_COORDINATOR }
 
 ## These kinds appear only once per game, whatever once_per_game says.
-const ALWAYS_ONCE := [Kind.SECRETARY, Kind.IT_COORDINATOR, Kind.CS_COORDINATOR, Kind.IS_COORDINATOR]
+const ALWAYS_ONCE := [Kind.SECRETARY, Kind.IT_COORDINATOR, Kind.CS_COORDINATOR, Kind.IS_COORDINATOR, Kind.COURSE_COORDINATOR]
 const TINTS := {
 	Kind.CAFETERIA: Color(1.0, 0.7, 0.3),
 	Kind.SECURITY_GUARD: Color(0.4, 0.5, 1.0),
@@ -17,9 +18,10 @@ const TINTS := {
 	Kind.IT_COORDINATOR: Color(0.4, 1.0, 0.6),
 	Kind.CS_COORDINATOR: Color(0.4, 0.9, 1.0),
 	Kind.IS_COORDINATOR: Color(0.9, 0.5, 1.0),
+	Kind.COURSE_COORDINATOR: Color(1.0, 1.0, 0.5),
 }
 
-@export_enum("Cafeteria", "Security Guard", "Secretary", "IT Coordinator", "CS Coordinator", "IS Coordinator") var kind := 0
+@export_enum("Cafeteria", "Security Guard", "Secretary", "IT Coordinator", "CS Coordinator", "IS Coordinator", "Course Coordinator") var kind := 0
 ## Leave empty to use the NPC's default name.
 @export var display_name := ""
 @export_file("*.png") var portrait_path := ""
@@ -53,6 +55,9 @@ func interact() -> void:
 	await Dialogue.play(_npc.interact(GameState.student))
 	if _is_once():
 		GameState.mark_seen(_seen_key())
+	if _npc.finishes_arc():
+		GameState.complete_arc()
+		return
 	if _npc.should_eject():
 		GameState.take_action()
 		get_tree().change_scene_to_file(GameState.CAMPUS_SCENE)
@@ -84,5 +89,17 @@ func _make_npc() -> NPC:
 			return CSCoordinator.new()
 		Kind.IS_COORDINATOR:
 			return ISCoordinator.new()
+		Kind.COURSE_COORDINATOR:
+			return _coordinator_for(GameState.course)
 		_:
 			return SecurityGuard.new()
+
+
+func _coordinator_for(course: String) -> Coordinator:
+	match course:
+		"CS":
+			return CSCoordinator.new()
+		"IS":
+			return ISCoordinator.new()
+		_:
+			return ITCoordinator.new()

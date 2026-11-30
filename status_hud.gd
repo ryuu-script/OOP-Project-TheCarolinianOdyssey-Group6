@@ -53,7 +53,7 @@ func _is_hidden_scene() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return true
-	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE, GameState.NAME_ENTRY_SCENE]
+	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE, GameState.NAME_ENTRY_SCENE, GameState.ARC_COMPLETE_SCENE]
 
 
 func _status_text(student: Student) -> String:

@@ -13,10 +13,24 @@ const CAMPUS_SCENE := "res://node_2d.tscn"
 const BATTLE_SCENE := "res://battle_scene.tscn"
 const ALLOCATION_SCENE := "res://stat_allocation.tscn"
 const NAME_ENTRY_SCENE := "res://name_entry.tscn"
+const ARC_COMPLETE_SCENE := "res://arc_complete.tscn"
 const DEAN_OPPONENT := 3  # index of the Dean in control.gd's opponent list
 const ACTIONS_PER_DAY := 3  # placeholder: how many actions make a day pass
+const COURSE_NAMES := {
+	"IT": "BS Information Technology",
+	"CS": "BS Computer Science",
+	"IS": "BS Information Systems",
+}
+## Titles for the "Arc complete" screen. Teammates: add the next arcs here.
+const ARC_TITLES := {
+	1: "A Brand New Beginning",
+	2: "The First Semester",
+}
 
 var player_name := "Student"
+var course := "IT"  # "IT", "CS" or "IS", picked on the name entry screen
+var choices := {}  # story choices the player made: choice id -> option index
+var last_arc_points := 0  # skill points the last finished arc gave (for the arc screen)
 var student := Student.new()
 var cafeteria := CafeteriaStaff.new()
 var secretary := Secretary.new()
@@ -48,14 +62,16 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func new_game(p_name: String) -> void:
+func new_game(p_name: String, p_course := "IT") -> void:
 	player_name = p_name
+	course = p_course
+	choices.clear()
 	student = Student.new(p_name)
 	cafeteria = CafeteriaStaff.new()
 	secretary = Secretary.new()
 	# Example entries. Teammates: register the real professors and rooms here.
 	secretary.register_person("Prof. Chill", "the Bunzel building")
-	secretary.register_person("IT Coordinator", "the IT office")
+	secretary.register_person("%s Coordinator" % course, "the department office in Bunzel")
 	day = 1
 	arc = 1
 	actions_today = 0
@@ -82,13 +98,29 @@ func advance_day() -> void:
 	day_advanced.emit(day)
 
 
-## Finish a story arc: level up, earn 5 skill points, save a checkpoint,
-## and open the allocation screen so the player can spend them.
+## Finish a story arc: level up, earn 5 skill points, save a checkpoint, then show
+## the "Arc complete" screen. Its Continue button opens the allocation screen.
 func complete_arc() -> void:
-	student.complete_arc()
+	var leveled := student.complete_arc()
+	last_arc_points = Student.POINTS_PER_ARC if leveled else 0
 	arc += 1
 	save_checkpoint()
-	open_allocation(CAMPUS_SCENE)
+	get_tree().change_scene_to_file(ARC_COMPLETE_SCENE)
+
+
+## Full course name, e.g. "BS Computer Science".
+func course_name() -> String:
+	return COURSE_NAMES.get(course, course)
+
+
+## Remembers a story choice so later arcs can react to it (Dialogue calls this).
+func record_choice(id: String, index: int) -> void:
+	choices[id] = index
+
+
+## The option index picked for a choice id, or -1 if it hasn't come up.
+func get_choice(id: String) -> int:
+	return choices.get(id, -1)
 
 
 ## Opens the skill point screen. After Confirm it goes to next_scene.
@@ -132,6 +164,7 @@ func save_checkpoint() -> void:
 		"arc": arc,
 		"actions_today": actions_today,
 		"seen": _seen.duplicate(),
+		"choices": choices.duplicate(),
 	}
 
 
@@ -141,6 +174,7 @@ func load_checkpoint() -> void:
 	arc = _checkpoint["arc"]
 	actions_today = _checkpoint["actions_today"]
 	_seen = _checkpoint["seen"].duplicate()
+	choices = _checkpoint["choices"].duplicate()
 	final_battle_accepted = false
 	cafeteria.new_day()
 	day_advanced.emit(day)  # refresh the day counter after a Game Over

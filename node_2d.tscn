@@ -2,151 +2,243 @@
 
 [ext_resource type="Script" uid="uid://dmr4sqxn6yuoq" path="res://area_2d.gd" id="1_0e48y"]
 [ext_resource type="PackedScene" uid="uid://b7rvrxj2mpuiq" path="res://character_body_2d.tscn" id="2_0e48y"]
+[ext_resource type="Texture2D" path="res://assets/campus_map.png" id="3_map"]
+[ext_resource type="Script" path="res://campus.gd" id="4_campus"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_op1xx"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_door"]
+radius = 16.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_left"]
+normal = Vector2(1, 0)
+distance = 4.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_right"]
+normal = Vector2(-1, 0)
+distance = -1148.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_top"]
+normal = Vector2(0, 1)
+distance = 4.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_bottom"]
+normal = Vector2(0, -1)
+distance = -644.0
 
 [node name="Node2D" type="Node2D" unique_id=1329224888]
+texture_filter = 1
+script = ExtResource("4_campus")
+
+[node name="Map" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("3_map")
+centered = false
+
+[node name="Buildings" type="StaticBody2D" parent="."]
+
+[node name="rh" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(463.1, 41.3, 547.9, 36.9, 550.2, 48, 575.4, 45.8, 577.7, 79.3, 465.4, 83.8)
+
+[node name="library" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(380.6, 146.4, 426.4, 138.5, 444.8, 201.1, 449.3, 273.7, 435.6, 299.4, 372.5, 303.9, 359.9, 274.8, 366.8, 189.9)
+
+[node name="sas" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(584.6, 169.8, 631.6, 124, 662.5, 115.1, 672.9, 138.5, 629.3, 181, 604.1, 192.2)
+
+[node name="smed_a" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(676.3, 198.9, 733.6, 188.8, 771.4, 226.8, 764.6, 252.5, 710.7, 258.1, 674, 230.2)
+
+[node name="smed_b" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(777.2, 273.7, 857.4, 293.8, 852.8, 326.2, 772.6, 308.4)
+
+[node name="smed_c" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(868.9, 293.8, 930.8, 297.2, 930.8, 322.9, 868.9, 322.9)
+
+[node name="safad" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(543.3, 470.4, 593.8, 445.8, 653.4, 454.7, 672.9, 497.2, 666, 554.2, 596.1, 562, 539.9, 531.8)
+
+[node name="bunzel" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(914.7, 500.5, 1075.2, 500.5, 1079.8, 650.2, 910.1, 650.2)
+
+[node name="dorm" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(802.4, 117.3, 884.9, 139.7, 878, 169.8, 795.5, 146.4)
+
+[node name="dorm2" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(768, 89.4, 819.6, 102.8, 813.9, 125.1, 763.4, 111.7)
+
+[node name="mr_dome" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(528.4, 405.6, 525.6, 419.7, 517.4, 431.6, 505.1, 439.6, 490.6, 442.4, 476.1, 439.6, 463.9, 431.6, 455.7, 419.7, 452.8, 405.6, 455.7, 391.4, 463.9, 379.5, 476.1, 371.5, 490.6, 368.7, 505.1, 371.5, 517.4, 379.5, 525.6, 391.4)
+
+[node name="gym_dome" type="CollisionPolygon2D" parent="Buildings"]
+polygon = PackedVector2Array(807, 438, 804.4, 450.4, 797.2, 460.9, 786.5, 467.9, 773.7, 470.4, 761, 467.9, 750.2, 460.9, 743, 450.4, 740.5, 438, 743, 425.6, 750.2, 415, 761, 408, 773.7, 405.6, 786.5, 408, 797.2, 415, 804.4, 425.6)
+
+[node name="Bounds" type="StaticBody2D" parent="."]
+
+[node name="Bound_left" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Bound_left")
+
+[node name="Bound_right" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Bound_right")
+
+[node name="Bound_top" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Bound_top")
+
+[node name="Bound_bottom" type="CollisionShape2D" parent="Bounds"]
+shape = SubResource("Bound_bottom")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=2062383849]
-position = Vector2(232, 545)
+position = Vector2(906, 559)
 script = ExtResource("1_0e48y")
 building_name = "Lawrence Bunzel Building"
 scene_name = "res://bunzel.tscn"
+metadata/spawn_offset = Vector2(-36, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1947980790]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D" unique_id=2123949933]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D" unique_id=617182748]
 one_shot = true
 
-[node name="CharacterBody2D" parent="." unique_id=1914306016 instance=ExtResource("2_0e48y")]
-position = Vector2(527, 443)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1017288523]
-position = Vector2(30, 78)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1449333011]
-position = Vector2(592.0514, -141)
-scale = Vector2(12.409087, 1.6160715)
-polygon = PackedVector2Array(-54.7221, -0.61878586, 70.93536, -2.4751377, 75.18269, 34.65193, 44.076454, 541.4364, -62.619537, 455.42538, -51.337482, 18.563534, -51.579243, 451.0939, 44.479385, 447.99997, 44.157043, 29.701654, -56.41441, 30.320438)
-
 [node name="Area2D2" type="Area2D" parent="." unique_id=1824418184]
-position = Vector2(779, 410)
+position = Vector2(724, 183)
 script = ExtResource("1_0e48y")
 building_name = "SMED Building"
 scene_name = "res://smed.tscn"
+metadata/spawn_offset = Vector2(0, -36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1962186534]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D2" unique_id=349168150]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D2" unique_id=495627522]
 one_shot = true
 
 [node name="Area2D3" type="Area2D" parent="." unique_id=867523614]
-position = Vector2(774, 230)
+position = Vector2(605, 199)
 script = ExtResource("1_0e48y")
 building_name = "Philip Van Engelen Building"
 scene_name = "res://sas.tscn"
+metadata/spawn_offset = Vector2(0, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=863753706]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D3" unique_id=1188750492]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D3" unique_id=2044854046]
 one_shot = true
 
 [node name="Area2D4" type="Area2D" parent="." unique_id=1619819106]
-position = Vector2(1030, 119)
+position = Vector2(516, 92)
 script = ExtResource("1_0e48y")
 building_name = "Robert Hoeppener Building"
 scene_name = "res://rh.tscn"
+metadata/spawn_offset = Vector2(0, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=802831571]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D4" unique_id=1061507929]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D4" unique_id=1897831630]
 one_shot = true
 
 [node name="Area2D5" type="Area2D" parent="." unique_id=230337317]
-position = Vector2(498, 38)
+position = Vector2(403, 312)
 script = ExtResource("1_0e48y")
 building_name = "Joseph Baumgartner Learning Resource Center"
 scene_name = "res://library.tscn"
+metadata/spawn_offset = Vector2(0, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D5" unique_id=212066432]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D5" unique_id=568906389]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D5" unique_id=1286376629]
 one_shot = true
 
 [node name="Area2D6" type="Area2D" parent="." unique_id=346445237]
-position = Vector2(245, 140)
+position = Vector2(516, 445)
 script = ExtResource("1_0e48y")
 building_name = "Michael Richartz Center"
 scene_name = "res://mr.tscn"
+metadata/spawn_offset = Vector2(0, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D6" unique_id=1788165878]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D6" unique_id=381550324]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D6" unique_id=450397804]
 one_shot = true
 
 [node name="Area2D7" type="Area2D" parent="." unique_id=1260743015]
-position = Vector2(66, 272)
+position = Vector2(596, 440)
 script = ExtResource("1_0e48y")
 building_name = "School of Architecture, Fine Arts And Design"
 scene_name = "res://safad.tscn"
+metadata/spawn_offset = Vector2(0, -36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D7" unique_id=22080024]
-shape = SubResource("CircleShape2D_op1xx")
+shape = SubResource("CircleShape2D_door")
 
 [node name="Label" type="Label" parent="Area2D7" unique_id=830599129]
-offset_left = -19.0
-offset_top = 6.0
-offset_right = 21.0
-offset_bottom = 29.0
-metadata/_edit_use_anchors_ = true
+offset_left = -200.0
+offset_top = -46.0
+offset_right = 200.0
+offset_bottom = -23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Area2D7" unique_id=448741594]
 one_shot = true
+
+[node name="CharacterBody2D" parent="." unique_id=1914306016 instance=ExtResource("2_0e48y")]
+position = Vector2(567, 110)
+scale = Vector2(0.5, 0.5)

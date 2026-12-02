@@ -4,8 +4,7 @@ extends HBoxContainer
 ## It listens to the fighter's effects_changed signal, so it never needs polling.
 ## Hover an icon to read what it does.
 ##
-## The icons are colored boxes with text for now. To use real art, swap the Label
-## in _make_icon() for a TextureRect.
+## Effects with an icon_path (the cafeteria food) show that picture next to the text.
 
 const BUFF_COLOR := Color(0.12, 0.45, 0.2)
 const DEBUFF_COLOR := Color(0.6, 0.15, 0.15)
@@ -50,8 +49,21 @@ func _make_icon(effect: StatusEffect) -> Control:
 	panel.add_theme_stylebox_override("panel", style)
 	panel.tooltip_text = effect.describe()
 
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 3)
+	panel.add_child(row)
+
+	if effect.icon_path != "" and ResourceLoader.exists(effect.icon_path):
+		var picture := TextureRect.new()
+		picture.texture = load(effect.icon_path)
+		picture.custom_minimum_size = Vector2(18, 18)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		row.add_child(picture)
+
 	var text := Label.new()
 	text.text = "%s  %s" % [effect.short_text(), effect.duration_text()]
 	text.add_theme_font_size_override("font_size", 11)
-	panel.add_child(text)
+	row.add_child(text)
 	return panel

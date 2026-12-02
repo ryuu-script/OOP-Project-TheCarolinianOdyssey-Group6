@@ -1,11 +1,199 @@
 [gd_scene format=4 uid="uid://br2h7lsvjqfnc"]
 
-[ext_resource type="PackedScene" uid="uid://b7dnevhrgjeh6" path="res://bunzel.tscn" id="1_jkeqd"]
+[ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oldroom_door_right.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_top.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_pc_solo.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/whiteboard_left.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/whiteboard_middle.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/whiteboard_right.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_empty.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/extinguisher_green.png" id="tex_8"]
 
-[node name="Node2D" unique_id=76417480 instance=ExtResource("1_jkeqd")]
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(120, 30)
 
-[node name="floor" parent="." index="0" unique_id=1106938851]
-tile_map_data = PackedByteArray("AAAAAAIACQABAAIAAAAAAAEACQABAAEAAAD//wEACQABAAEAAAD//wIACQABAAEAAAD+/wIACQABAAEAAAD+/wEACQABAAEAAAD+/wAACQABAAEAAAD9/wAACQABAAEAAAD9/wEACQABAAEAAAD8/wEACQABAAEAAAD8/wIACQABAAEAAAD9/wIACQABAAEAAAD8/wAACQABAAEAAAD//wAACQABAAEAAAAAAAAACQABAAEAAAD9////CQABAAEAAAD+////CQABAAEAAAD+//7/CQABAAAAAAD///7/CQACAAAAAAD/////CQABAAEAAAABAAEACQABAAEAAAACAAEACQABAAEAAAACAAIACQABAAIAAAABAAIACQABAAIAAAABAAAACQABAAEAAAACAAAACQACAAAAAAAAAP//CQABAAAAAAABAP//CQACAAAAAAD9//7/CQABAAEAAAD8//7/CQABAAEAAAD8////CQABAAEAAAD7//7/CQABAAEAAAD6//7/CQABAAAAAAD5//7/CQAAAAAAAAD5////CQABAAEAAAD5/wAACQAAAAEAAAD6/wAACQABAAEAAAD6////CQABAAEAAAD7////CQABAAEAAAD7/wAACQABAAEAAAD7//3/CQAAAAAAAAD8//3/CQABAAEAAAD8//z/CQAAAAAAAAD9//z/CQACAAAAAAD9//3/CQACAAEAAAD4/wIACQABAAEAAAD+/wMACQABAAEAAAD9/wMACQABAAEAAAD8/wMACQABAAEAAAD7/wMACQABAAEAAAD7/wIACQABAAEAAAD6/wIACQABAAEAAAD5/wIACQABAAEAAAD5/wEACQABAAEAAAD4/wEACQABAAAAAAD6/wMACQABAAEAAAD3/wIACQABAAEAAAD3/wEACQABAAAAAAD2/wEACQAAAAAAAAD2/wIACQABAAEAAAD1/wIACQAAAAEAAAD8/wYACQAAAAIAAAD8/wUACQABAAEAAAD7/wUACQAAAAIAAAD3/wQACQAAAAIAAAD4/wQACQABAAIAAAD4/wMACQABAAEAAAD5/wQACQABAAIAAAD5/wMACQABAAEAAAD6/wQACQABAAIAAAD7/wQACQABAAEAAAD8/wQACQABAAEAAAD6/wEACQABAAEAAAD7/wEACQABAAEAAAD3/wMACQABAAEAAAD2/wMACQABAAIAAAD1/wMACQAAAAIAAAD9/wYACQABAAIAAAD+/wYACQABAAIAAAD//wYACQABAAIAAAAAAAYACQACAAIAAAAAAAUACQACAAEAAAAAAAQACQACAAAAAAD//wQACQABAAEAAAD//wMACQACAAEAAAD9/wQACQABAAEAAAD+/wQACQABAAEAAAD+/wUACQABAAEAAAD//wUACQABAAEAAAD9/wUACQABAAEAAAABAAMACgABAAAAAAAAAAMACgAAAAIAAAACAAMACgABAAAAAAADAAMACgABAAAAAAACAAQACgABAAIAAAABAAQACgAAAAIAAAADAAQACgABAAIAAAAEAAQACgACAAIAAAAEAAMACgACAAAAAAAFAAMACgABAAIAAAADAAEACQABAAEAAAADAAIACQABAAIAAAAEAAIACQACAAIAAAAEAAEACQABAAAAAAAFAAIACgAAAAAAAAAFAAEACQACAAAAAAAGAAMACgACAAIAAAAGAAIACgACAAEAAAAGAAEACgACAAAAAAAGAAAACQAAAAIAAAAHAAAACQACAAAAAAAHAAEACQAAAAIAAAAIAAEACQACAAAAAAAIAAIACQACAAIAAAA=")
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(128, 58)
 
-[node name="walls" parent="." index="1" unique_id=1459703279]
-tile_map_data = PackedByteArray("AAACAAAAAgAAAAAAAAADAAAAAgAAAAAAAAAEAAAAAgAAAAAAAAAFAAAAAgAAAAAAAAABAAAAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAAQAAwAAAAAAAAABAAQAAwAAAAAAAAACAAQAAwAAAAAAAAADAAQAAwAAAAAAAAAEAAQAAwAAAAAAAAAHAP//AgAAAAAAAAAIAP//AgAAAAAAAAAIAAAAAgAAAAAAAAAIAAEAAgAAAAAAAAAHAAEAAgAAAAAAAAAHAAAAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAP//AgAAAAAAAAAFAP//AgAAAAAAAAAEAP//AgAAAAAAAAADAP//AgAAAAAAAAA=")
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(60, 30)
+
+[node name="Node2D" unique_id=76417480 instance=ExtResource("1_base")]
+
+[node name="floor" parent="." unique_id=1106938851]
+tile_map_data = PackedByteArray("AAAAAAEACgAAAAAAAAAAAAIACgAAAAEAAAAAAAMACgAAAAEAAAAAAAQACgAAAAIAAAABAAEACgABAAAAAAABAAIACgABAAEAAAABAAMACgABAAEAAAABAAQACgABAAIAAAACAAEACgABAAAAAAACAAIACgABAAEAAAACAAMACgABAAEAAAACAAQACgABAAIAAAADAAEACgABAAAAAAADAAIACgABAAEAAAADAAMACgABAAEAAAADAAQACgABAAIAAAAEAAEACgABAAAAAAAEAAIACgABAAEAAAAEAAMACgABAAEAAAAEAAQACgABAAIAAAAFAAEACgABAAAAAAAFAAIACgABAAEAAAAFAAMACgABAAEAAAAFAAQACgABAAIAAAAGAAEACgABAAAAAAAGAAIACgABAAEAAAAGAAMACgABAAEAAAAGAAQACgABAAIAAAAHAAEACgABAAAAAAAHAAIACgABAAEAAAAHAAMACgABAAEAAAAHAAQACgABAAIAAAAIAAEACgACAAAAAAAIAAIACgACAAEAAAAIAAMACgACAAEAAAAIAAQACgACAAIAAAA=")
+
+[node name="walls" parent="." unique_id=1459703279]
+tile_map_data = PackedByteArray("AAD//wAAAwAAAAAAAAD//wEAAwAAAAAAAAD//wIAAwAAAAAAAAD//wMAAwAAAAAAAAD//wQAAwAAAAAAAAD//wUAAwAAAAAAAAD//wYAAwAAAAAAAAAAAAAAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAYAAwAAAAAAAAABAAAAAwAAAAAAAAABAAUAAwAAAAAAAAABAAYAAwAAAAAAAAACAAAAAwAAAAAAAAACAAUAAwAAAAAAAAACAAYAAwAAAAAAAAADAAAAAwAAAAAAAAADAAUAAwAAAAAAAAADAAYAAwAAAAAAAAAEAAAAAwAAAAAAAAAEAAIAAwAAAAAAAAAEAAMAAwAAAAAAAAAEAAUAAwAAAAAAAAAEAAYAAwAAAAAAAAAFAAAAAwAAAAAAAAAFAAUAAwAAAAAAAAAFAAYAAwAAAAAAAAAGAAAAAwAAAAAAAAAGAAUAAwAAAAAAAAAGAAYAAwAAAAAAAAAHAAAAAwAAAAAAAAAHAAUAAwAAAAAAAAAHAAYAAwAAAAAAAAAIAAAAAwAAAAAAAAAIAAUAAwAAAAAAAAAIAAYAAwAAAAAAAAAJAAAAAwAAAAAAAAAJAAEAAwAAAAAAAAAJAAIAAwAAAAAAAAAJAAMAAwAAAAAAAAAJAAQAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAAYAAwAAAAAAAAA=")
+
+[node name="Exit" parent="." unique_id=1776514426]
+position = Vector2(1088, 512)
+
+[node name="Door" parent="Exit" unique_id=1838201647]
+texture = ExtResource("tex_1")
+
+[node name="CharacterBody2D" parent="." unique_id=1914306016]
+position = Vector2(1000, 512)
+
+[node name="Windows" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Window1" type="Sprite2D" parent="Windows"]
+position = Vector2(192, 128)
+texture = ExtResource("tex_2")
+
+[node name="Window2" type="Sprite2D" parent="Windows"]
+position = Vector2(320, 128)
+texture = ExtResource("tex_2")
+
+[node name="Window3" type="Sprite2D" parent="Windows"]
+position = Vector2(448, 128)
+texture = ExtResource("tex_2")
+
+[node name="Furniture" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DesignPC1_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(192, 250)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DesignPC1_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_3")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DesignPC1_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DesignPC1_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(384, 250)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DesignPC1_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_3")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DesignPC1_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DesignPC2_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(192, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DesignPC2_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_3")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DesignPC2_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DesignPC2_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(384, 400)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DesignPC2_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_3")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DesignPC2_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="Whiteboard1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(704, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Whiteboard1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_4")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Whiteboard1"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_2")
+
+[node name="Whiteboard2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(832, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Whiteboard2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_5")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Whiteboard2"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_2")
+
+[node name="Whiteboard3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(960, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Whiteboard3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_6")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Whiteboard3"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_2")
+
+[node name="DraftingA1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(704, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DraftingA1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_7")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DraftingA1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DraftingA2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(832, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DraftingA2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_7")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DraftingA2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DraftingB1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(704, 420)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DraftingB1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_7")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DraftingB1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="DraftingB2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(832, 420)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/DraftingB2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_7")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/DraftingB2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_1")
+
+[node name="Extinguisher" type="StaticBody2D" parent="Furniture"]
+position = Vector2(1060, 176)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Extinguisher"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -88)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Extinguisher"]
+position = Vector2(30, -15)
+shape = SubResource("Shape_3")

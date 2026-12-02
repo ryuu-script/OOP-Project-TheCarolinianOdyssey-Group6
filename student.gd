@@ -65,20 +65,24 @@ func allocate_point(stat: Stat) -> bool:
 	return true
 
 
-## Permanent HP buff (burger stall).
+## Permanent HP buff (cafeteria burger).
 func add_max_hp(amount: int) -> void:
 	_max_hp += amount
 	hp += amount
 
 
-## Temporary strength buff (coffee stall). Replaces any current strength buff.
-func add_strength_buff(amount: int, battles: int) -> void:
-	add_effect(StatusEffect.new(StatusEffect.Kind.STRENGTH, amount, battles, true, "Coffee"))
+## Temporary strength buff (cafeteria). Replaces any current strength buff.
+func add_strength_buff(amount: int, battles: int, source := "Cafeteria", icon_path := "") -> void:
+	var effect := StatusEffect.new(StatusEffect.Kind.STRENGTH, amount, battles, true, source)
+	effect.icon_path = icon_path
+	add_effect(effect)
 
 
-## Temporary intelligence buff (library book). Does not stack, it replaces.
-func add_intelligence_buff(amount: int, battles: int) -> void:
-	add_effect(StatusEffect.new(StatusEffect.Kind.INTELLIGENCE, amount, battles, true, "Sugar"))
+## Temporary intelligence buff (cafeteria). Does not stack, it replaces.
+func add_intelligence_buff(amount: int, battles: int, source := "Cafeteria", icon_path := "") -> void:
+	var effect := StatusEffect.new(StatusEffect.Kind.INTELLIGENCE, amount, battles, true, source)
+	effect.icon_path = icon_path
+	add_effect(effect)
 
 
 ## Snapshot used by the checkpoint (and later by save files). Temporary buffs are not saved.

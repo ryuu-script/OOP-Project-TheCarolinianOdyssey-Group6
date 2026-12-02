@@ -1,5 +1,264 @@
-[gd_scene format=3 uid="uid://cnkbwxhnibrcc"]
+[gd_scene format=4 uid="uid://cnkbwxhnibrcc"]
 
-[ext_resource type="PackedScene" uid="uid://b7dnevhrgjeh6" path="res://bunzel.tscn" id="1_a64sh"]
+[ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oldroom_door_bottom.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_left.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/room_glasspane_right.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/blackboard_left.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/blackboard_middle.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/blackboard_right.png" id="tex_6"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_empty_solo.png" id="tex_7"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_empty.png" id="tex_8"]
+[ext_resource type="Texture2D" path="res://assets/room_objects/tv.png" id="tex_9"]
 
-[node name="Node2D" unique_id=76417480 instance=ExtResource("1_a64sh")]
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(128, 58)
+
+[sub_resource type="RectangleShape2D" id="Shape_2"]
+size = Vector2(120, 30)
+
+[sub_resource type="RectangleShape2D" id="Shape_3"]
+size = Vector2(128, 78)
+
+[node name="Node2D" unique_id=76417480 instance=ExtResource("1_base")]
+
+[node name="floor" parent="." unique_id=1106938851]
+tile_map_data = PackedByteArray("AAAAAAEACgAAAAAAAAAAAAIACgAAAAEAAAAAAAMACgAAAAEAAAAAAAQACgAAAAIAAAABAAEACgABAAAAAAABAAIACgABAAEAAAABAAMACgABAAEAAAABAAQACgABAAIAAAACAAEACgABAAAAAAACAAIACgABAAEAAAACAAMACgABAAEAAAACAAQACgABAAIAAAADAAEACgABAAAAAAADAAIACgABAAEAAAADAAMACgABAAEAAAADAAQACgABAAIAAAAEAAEACgABAAAAAAAEAAIACgABAAEAAAAEAAMACgABAAEAAAAEAAQACgABAAIAAAAFAAEACgABAAAAAAAFAAIACgABAAEAAAAFAAMACgABAAEAAAAFAAQACgABAAIAAAAGAAEACgABAAAAAAAGAAIACgABAAEAAAAGAAMACgABAAEAAAAGAAQACgABAAIAAAAHAAEACgABAAAAAAAHAAIACgABAAEAAAAHAAMACgABAAEAAAAHAAQACgABAAIAAAAIAAEACgACAAAAAAAIAAIACgACAAEAAAAIAAMACgACAAEAAAAIAAQACgACAAIAAAA=")
+
+[node name="walls" parent="." unique_id=1459703279]
+tile_map_data = PackedByteArray("AAD//wAAAwAAAAAAAAD//wEAAwAAAAAAAAD//wIAAwAAAAAAAAD//wMAAwAAAAAAAAD//wQAAwAAAAAAAAD//wUAAwAAAAAAAAD//wYAAwAAAAAAAAAAAAAAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAYAAwAAAAAAAAABAAAAAwAAAAAAAAABAAUAAwAAAAAAAAABAAYAAwAAAAAAAAACAAAAAwAAAAAAAAACAAUAAwAAAAAAAAACAAYAAwAAAAAAAAADAAAAAwAAAAAAAAADAAUAAwAAAAAAAAADAAYAAwAAAAAAAAAEAAAAAwAAAAAAAAAEAAUAAwAAAAAAAAAEAAYAAwAAAAAAAAAFAAAAAwAAAAAAAAAFAAUAAwAAAAAAAAAFAAYAAwAAAAAAAAAGAAAAAwAAAAAAAAAGAAUAAwAAAAAAAAAGAAYAAwAAAAAAAAAHAAAAAwAAAAAAAAAHAAUAAwAAAAAAAAAHAAYAAwAAAAAAAAAIAAAAAwAAAAAAAAAIAAUAAwAAAAAAAAAIAAYAAwAAAAAAAAAJAAAAAwAAAAAAAAAJAAEAAwAAAAAAAAAJAAIAAwAAAAAAAAAJAAMAAwAAAAAAAAAJAAQAAwAAAAAAAAAJAAUAAwAAAAAAAAAJAAYAAwAAAAAAAAA=")
+
+[node name="Exit" parent="." unique_id=1776514426]
+position = Vector2(576, 512)
+
+[node name="Door" parent="Exit" unique_id=1838201647]
+texture = ExtResource("tex_1")
+
+[node name="CharacterBody2D" parent="." unique_id=1914306016]
+position = Vector2(576, 430)
+
+[node name="Windows" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Window1" type="Sprite2D" parent="Windows"]
+position = Vector2(64, 256)
+texture = ExtResource("tex_2")
+
+[node name="Window2" type="Sprite2D" parent="Windows"]
+position = Vector2(64, 384)
+texture = ExtResource("tex_2")
+
+[node name="Window3" type="Sprite2D" parent="Windows"]
+position = Vector2(1088, 256)
+texture = ExtResource("tex_3")
+
+[node name="Window4" type="Sprite2D" parent="Windows"]
+position = Vector2(1088, 384)
+texture = ExtResource("tex_3")
+
+[node name="Furniture" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Blackboard1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(448, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Blackboard1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_4")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Blackboard1"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_1")
+
+[node name="Blackboard2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(576, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Blackboard2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_5")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Blackboard2"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_1")
+
+[node name="Blackboard3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(704, 140)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Blackboard3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_6")
+offset = Vector2(0, -56)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Blackboard3"]
+position = Vector2(0, -29)
+shape = SubResource("Shape_1")
+
+[node name="Lectern" type="StaticBody2D" parent="Furniture"]
+position = Vector2(576, 250)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/Lectern"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_7")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Lectern"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL1_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(128, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL1_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL1_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL1_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(256, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL1_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL1_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL1_3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(384, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL1_3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL1_3"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR1_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(768, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR1_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR1_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR1_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(896, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR1_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR1_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR1_3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(1024, 370)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR1_3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR1_3"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL2_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(128, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL2_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL2_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL2_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(256, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL2_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL2_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowL2_3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(384, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowL2_3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowL2_3"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR2_1" type="StaticBody2D" parent="Furniture"]
+position = Vector2(768, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR2_1"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR2_1"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR2_2" type="StaticBody2D" parent="Furniture"]
+position = Vector2(896, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR2_2"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR2_2"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="RowR2_3" type="StaticBody2D" parent="Furniture"]
+position = Vector2(1024, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/RowR2_3"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_8")
+offset = Vector2(0, -104)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/RowR2_3"]
+position = Vector2(0, -15)
+shape = SubResource("Shape_2")
+
+[node name="TV" type="StaticBody2D" parent="Furniture"]
+position = Vector2(960, 146)
+
+[node name="Sprite2D" type="Sprite2D" parent="Furniture/TV"]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("tex_9")
+offset = Vector2(0, -84)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/TV"]
+position = Vector2(0, -39)
+shape = SubResource("Shape_3")

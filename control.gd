@@ -75,18 +75,15 @@ func _ready() -> void:
 func _create_enemies() -> Array[Enemy]:
 	var type: int = GameState.opponent_type if test_opponent == 0 else test_opponent - 1
 	var list: Array[Enemy] = []
-	match type:
-		1:
-			list.append(StrictProfessor.new())
-		2:
-			list.append(TerrorProfessor.new())
-		3:
-			list.append(Dean.new())
-			# In the Dean fight the security guards become fighters.
-			for guard_name in GUARD_NAMES:
-				list.append(SecurityGuard.new().to_fighter(guard_name))
-		_:
-			list.append(ChillProfessor.new())
+	var professor := Professor.create(type)
+	# A name set on the professor in the room wins over the type's default name.
+	if test_opponent == 0 and GameState.opponent_name != "":
+		professor.display_name = GameState.opponent_name
+	list.append(professor)
+	if type == GameState.DEAN_OPPONENT:
+		# In the Dean fight the security guards become fighters.
+		for guard_name in GUARD_NAMES:
+			list.append(SecurityGuard.new().to_fighter(guard_name))
 	return list
 
 

@@ -24,6 +24,11 @@ func get_class_label() -> String:
 	return "dean"
 
 
+# No Dean art yet: don't reuse Ms. Peña's sprite from TerrorProfessor.
+func get_sprite_path() -> String:
+	return ""
+
+
 func get_attack_damage() -> int:
 	var damage := super.get_attack_damage()
 	# Damage above plain strength means the bonus roll succeeded.

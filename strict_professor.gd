@@ -1,10 +1,13 @@
 class_name StrictProfessor
 extends Professor
-## Middle HP and stats. Alternates a normal question with a heavy surprise exam,
+## Fr. Filo. Middle HP and stats. Alternates a normal question with a heavy surprise exam,
 ## so every second turn is the one to Block.
 
 
-func _init(p_name: String = "Strict Professor") -> void:
+const SPRITE := "res://assets/characters/professor/png/prof_fr-filo_strict.png"
+
+
+func _init(p_name: String = "Fr. Filo") -> void:
 	super(p_name, 50, 5, 5)
 	_pattern = [
 		DamageMove.new("Question"),
@@ -14,3 +17,7 @@ func _init(p_name: String = "Strict Professor") -> void:
 
 func get_class_label() -> String:
 	return "strict"
+
+
+func get_sprite_path() -> String:
+	return SPRITE

@@ -11,6 +11,10 @@ enum Kind { CAFETERIA, SECURITY_GUARD, SECRETARY, IT_COORDINATOR, CS_COORDINATOR
 
 ## These kinds appear only once per game, whatever once_per_game says.
 const ALWAYS_ONCE := [Kind.SECRETARY, Kind.IT_COORDINATOR, Kind.CS_COORDINATOR, Kind.IS_COORDINATOR, Kind.COURSE_COORDINATOR]
+## Sprite sheets for the kinds that have art. The others keep a tinted placeholder.
+const SPRITES := {
+	Kind.CAFETERIA: "res://assets/characters/cafeteria/png/shopkeeper.png",
+}
 const TINTS := {
 	Kind.CAFETERIA: Color(1.0, 0.7, 0.3),
 	Kind.SECURITY_GUARD: Color(0.4, 0.5, 1.0),
@@ -29,7 +33,7 @@ const TINTS := {
 @export var once_per_game := false
 
 @onready var label: Label = $Label
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: CharacterSprite = $Sprite2D
 
 var _npc: NPC
 var _busy := false
@@ -42,9 +46,12 @@ func _ready() -> void:
 	_npc = _make_npc()
 	if display_name != "":
 		_npc.display_name = display_name
-	_npc.portrait_path = portrait_path
+	var sheet: String = SPRITES.get(kind, "")
+	# No portrait set: use the character's sprite in the dialogue box.
+	_npc.portrait_path = portrait_path if portrait_path != "" else sheet
 	label.text = _npc.display_name
-	sprite.modulate = TINTS[kind]
+	if not sprite.show_sheet(sheet):
+		sprite.modulate = TINTS[kind]
 
 
 # Called by the player (character_body_2d.gd) when they click on this area.

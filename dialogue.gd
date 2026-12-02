@@ -192,7 +192,14 @@ func _fill(text: String) -> String:
 
 func _set_portrait(path: String) -> void:
 	if path != "" and ResourceLoader.exists(path):
-		_portrait.texture = load(path)
+		var texture: Texture2D = load(path)
+		# A character sprite sheet (frames side by side) shows only its first frame.
+		if texture.get_width() > texture.get_height():
+			var first := AtlasTexture.new()
+			first.atlas = texture
+			first.region = Rect2(0, 0, texture.get_height(), texture.get_height())
+			texture = first
+		_portrait.texture = texture
 		_portrait.visible = true
 	else:
 		_portrait.texture = null
@@ -229,6 +236,7 @@ func _build_ui() -> void:
 	_portrait.custom_minimum_size = Vector2(PORTRAIT_SIZE, PORTRAIT_SIZE)
 	_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST  # sharp pixel art
 	row.add_child(_portrait)
 
 	var column := VBoxContainer.new()

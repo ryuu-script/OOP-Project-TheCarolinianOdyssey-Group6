@@ -26,6 +26,11 @@ func get_attack_damage() -> int:
 	return _standard_attack()
 
 
+## Sprite sheet for this enemy, or "" while there is no art yet.
+func get_sprite_path() -> String:
+	return ""
+
+
 ## Picks the move for a turn. By default it walks through _pattern in a loop.
 func choose_move() -> Move:
 	var move := _pattern[_turn_index % _pattern.size()]

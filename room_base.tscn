@@ -1,0 +1,242 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" uid="uid://c5r0u7wsj2y83" path="res://assets/room_blocks/oldroom_floor_atlas.png" id="1_ev5fb"]
+[ext_resource type="PackedScene" uid="uid://b7rvrxj2mpuiq" path="res://character_body_2d.tscn" id="1_vsjny"]
+[ext_resource type="Texture2D" uid="uid://0ukhig0g17h7" path="res://assets/room_blocks/newroom_floor_atlas.png" id="2_mgtde"]
+[ext_resource type="Texture2D" uid="uid://dui7jtvfu4rno" path="res://assets/room_blocks/newroom_wall.png" id="2_myrmb"]
+[ext_resource type="Texture2D" uid="uid://xrk7xbgo6oga" path="res://assets/room_blocks/oldroom_wall.png" id="3_wpxot"]
+[ext_resource type="Script" uid="uid://dmr4sqxn6yuoq" path="res://area_2d.gd" id="6_exit"]
+[ext_resource type="Texture2D" path="res://assets/room_blocks/doors/newroom_door_bottom.png" id="7_door"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_avra0"]
+texture = ExtResource("1_ev5fb")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 1
+0:0/0/terrains_peering_bit/right_side = 1
+0:0/0/terrains_peering_bit/bottom_right_corner = 1
+0:0/0/terrains_peering_bit/bottom_side = 1
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 1
+1:0/0/terrains_peering_bit/right_side = 1
+1:0/0/terrains_peering_bit/bottom_right_corner = 1
+1:0/0/terrains_peering_bit/bottom_side = 1
+1:0/0/terrains_peering_bit/bottom_left_corner = 1
+1:0/0/terrains_peering_bit/left_side = 1
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 1
+2:0/0/terrains_peering_bit/bottom_side = 1
+2:0/0/terrains_peering_bit/bottom_left_corner = 1
+2:0/0/terrains_peering_bit/left_side = 1
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 1
+0:1/0/terrains_peering_bit/right_side = 1
+0:1/0/terrains_peering_bit/bottom_right_corner = 1
+0:1/0/terrains_peering_bit/bottom_side = 1
+0:1/0/terrains_peering_bit/top_side = 1
+0:1/0/terrains_peering_bit/top_right_corner = 1
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 1
+1:1/0/terrains_peering_bit/right_side = 1
+1:1/0/terrains_peering_bit/bottom_right_corner = 1
+1:1/0/terrains_peering_bit/bottom_side = 1
+1:1/0/terrains_peering_bit/bottom_left_corner = 1
+1:1/0/terrains_peering_bit/left_side = 1
+1:1/0/terrains_peering_bit/top_left_corner = 1
+1:1/0/terrains_peering_bit/top_side = 1
+1:1/0/terrains_peering_bit/top_right_corner = 1
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 1
+2:1/0/terrains_peering_bit/bottom_side = 1
+2:1/0/terrains_peering_bit/bottom_left_corner = 1
+2:1/0/terrains_peering_bit/left_side = 1
+2:1/0/terrains_peering_bit/top_left_corner = 1
+2:1/0/terrains_peering_bit/top_side = 1
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 1
+0:2/0/terrains_peering_bit/right_side = 1
+0:2/0/terrains_peering_bit/top_side = 1
+0:2/0/terrains_peering_bit/top_right_corner = 1
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 1
+1:2/0/terrains_peering_bit/right_side = 1
+1:2/0/terrains_peering_bit/left_side = 1
+1:2/0/terrains_peering_bit/top_left_corner = 1
+1:2/0/terrains_peering_bit/top_side = 1
+1:2/0/terrains_peering_bit/top_right_corner = 1
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 1
+2:2/0/terrains_peering_bit/left_side = 1
+2:2/0/terrains_peering_bit/top_left_corner = 1
+2:2/0/terrains_peering_bit/top_side = 1
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4om8x"]
+texture = ExtResource("2_mgtde")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/terrain_set = 0
+0:0/0/terrain = 0
+0:0/0/terrains_peering_bit/right_side = 0
+0:0/0/terrains_peering_bit/bottom_right_corner = 0
+0:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0 = 0
+1:0/0/terrain_set = 0
+1:0/0/terrain = 0
+1:0/0/terrains_peering_bit/right_side = 0
+1:0/0/terrains_peering_bit/bottom_right_corner = 0
+1:0/0/terrains_peering_bit/bottom_side = 0
+1:0/0/terrains_peering_bit/bottom_left_corner = 0
+1:0/0/terrains_peering_bit/left_side = 0
+2:0/0 = 0
+2:0/0/terrain_set = 0
+2:0/0/terrain = 0
+2:0/0/terrains_peering_bit/bottom_side = 0
+2:0/0/terrains_peering_bit/bottom_left_corner = 0
+2:0/0/terrains_peering_bit/left_side = 0
+0:1/0 = 0
+0:1/0/terrain_set = 0
+0:1/0/terrain = 0
+0:1/0/terrains_peering_bit/right_side = 0
+0:1/0/terrains_peering_bit/bottom_right_corner = 0
+0:1/0/terrains_peering_bit/bottom_side = 0
+0:1/0/terrains_peering_bit/top_side = 0
+0:1/0/terrains_peering_bit/top_right_corner = 0
+1:1/0 = 0
+1:1/0/terrain_set = 0
+1:1/0/terrain = 0
+1:1/0/terrains_peering_bit/right_side = 0
+1:1/0/terrains_peering_bit/bottom_right_corner = 0
+1:1/0/terrains_peering_bit/bottom_side = 0
+1:1/0/terrains_peering_bit/bottom_left_corner = 0
+1:1/0/terrains_peering_bit/left_side = 0
+1:1/0/terrains_peering_bit/top_left_corner = 0
+1:1/0/terrains_peering_bit/top_side = 0
+1:1/0/terrains_peering_bit/top_right_corner = 0
+2:1/0 = 0
+2:1/0/terrain_set = 0
+2:1/0/terrain = 0
+2:1/0/terrains_peering_bit/bottom_side = 0
+2:1/0/terrains_peering_bit/bottom_left_corner = 0
+2:1/0/terrains_peering_bit/left_side = 0
+2:1/0/terrains_peering_bit/top_left_corner = 0
+2:1/0/terrains_peering_bit/top_side = 0
+0:2/0 = 0
+0:2/0/terrain_set = 0
+0:2/0/terrain = 0
+0:2/0/terrains_peering_bit/right_side = 0
+0:2/0/terrains_peering_bit/top_side = 0
+0:2/0/terrains_peering_bit/top_right_corner = 0
+1:2/0 = 0
+1:2/0/terrain_set = 0
+1:2/0/terrain = 0
+1:2/0/terrains_peering_bit/right_side = 0
+1:2/0/terrains_peering_bit/left_side = 0
+1:2/0/terrains_peering_bit/top_left_corner = 0
+1:2/0/terrains_peering_bit/top_side = 0
+1:2/0/terrains_peering_bit/top_right_corner = 0
+2:2/0 = 0
+2:2/0/terrain_set = 0
+2:2/0/terrain = 0
+2:2/0/terrains_peering_bit/left_side = 0
+2:2/0/terrains_peering_bit/top_left_corner = 0
+2:2/0/terrains_peering_bit/top_side = 0
+
+[sub_resource type="TileSet" id="TileSet_mm5a4"]
+tile_size = Vector2i(128, 128)
+terrain_set_0/mode = 0
+terrain_set_0/terrain_0/name = "Terrain 0"
+terrain_set_0/terrain_0/color = Color(0.9026316, 0.8809283, 0.9323559, 1)
+terrain_set_0/terrain_1/name = "Terrain 1"
+terrain_set_0/terrain_1/color = Color(0.5, 0.4375, 0.25, 1)
+sources/9 = SubResource("TileSetAtlasSource_4om8x")
+sources/10 = SubResource("TileSetAtlasSource_avra0")
+tile_proxies/coords_level = [[0, Vector2i(0, 0)], [10, Vector2i(0, 0)], [1, Vector2i(0, 0)], [10, Vector2i(1, 0)], [2, Vector2i(0, 0)], [10, Vector2i(2, 0)], [3, Vector2i(0, 0)], [10, Vector2i(0, 1)], [4, Vector2i(0, 0)], [10, Vector2i(1, 1)], [5, Vector2i(0, 0)], [10, Vector2i(2, 1)], [6, Vector2i(0, 0)], [10, Vector2i(0, 2)], [7, Vector2i(0, 0)], [10, Vector2i(1, 2)], [8, Vector2i(0, 0)], [10, Vector2i(2, 2)]]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a1bid"]
+texture = ExtResource("2_myrmb")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a4qh5"]
+texture = ExtResource("3_wpxot")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-64, -64, 64, -64, 64, 64, -64, 64)
+
+[sub_resource type="TileSet" id="TileSet_i88o1"]
+tile_size = Vector2i(128, 128)
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_a1bid")
+sources/3 = SubResource("TileSetAtlasSource_a4qh5")
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_exit"]
+radius = 40.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_left"]
+normal = Vector2(1, 0)
+distance = 24.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Bound_right"]
+normal = Vector2(-1, 0)
+distance = -1128.0
+
+[node name="Node2D" type="Node2D" unique_id=76417480]
+texture_filter = 1
+y_sort_enabled = true
+
+[node name="floor" type="TileMapLayer" parent="." unique_id=1106938851]
+z_index = -3
+position = Vector2(0, -64)
+tile_map_data = PackedByteArray("AAAAAAEACQAAAAAAAAAAAAIACQAAAAEAAAAAAAMACQAAAAEAAAAAAAQACQAAAAIAAAABAAEACQABAAAAAAABAAIACQABAAEAAAABAAMACQABAAEAAAABAAQACQABAAIAAAACAAEACQABAAAAAAACAAIACQABAAEAAAACAAMACQABAAEAAAACAAQACQABAAIAAAADAAEACQABAAAAAAADAAIACQABAAEAAAADAAMACQABAAEAAAADAAQACQABAAIAAAAEAAEACQABAAAAAAAEAAIACQABAAEAAAAEAAMACQABAAEAAAAEAAQACQABAAIAAAAFAAEACQABAAAAAAAFAAIACQABAAEAAAAFAAMACQABAAEAAAAFAAQACQABAAIAAAAGAAEACQABAAAAAAAGAAIACQABAAEAAAAGAAMACQABAAEAAAAGAAQACQABAAIAAAAHAAEACQABAAAAAAAHAAIACQABAAEAAAAHAAMACQABAAEAAAAHAAQACQABAAIAAAAIAAEACQACAAAAAAAIAAIACQACAAEAAAAIAAMACQACAAEAAAAIAAQACQACAAIAAAA=")
+tile_set = SubResource("TileSet_mm5a4")
+
+[node name="walls" type="TileMapLayer" parent="." unique_id=1459703279]
+z_index = -2
+position = Vector2(0, -64)
+tile_map_data = PackedByteArray("AAD//wAAAgAAAAAAAAD//wEAAgAAAAAAAAD//wIAAgAAAAAAAAD//wMAAgAAAAAAAAD//wQAAgAAAAAAAAD//wUAAgAAAAAAAAD//wYAAgAAAAAAAAAAAAAAAgAAAAAAAAAAAAUAAgAAAAAAAAAAAAYAAgAAAAAAAAABAAAAAgAAAAAAAAABAAUAAgAAAAAAAAABAAYAAgAAAAAAAAACAAAAAgAAAAAAAAACAAUAAgAAAAAAAAACAAYAAgAAAAAAAAADAAAAAgAAAAAAAAADAAUAAgAAAAAAAAADAAYAAgAAAAAAAAAEAAAAAgAAAAAAAAAEAAUAAgAAAAAAAAAEAAYAAgAAAAAAAAAFAAAAAgAAAAAAAAAFAAUAAgAAAAAAAAAFAAYAAgAAAAAAAAAGAAAAAgAAAAAAAAAGAAUAAgAAAAAAAAAGAAYAAgAAAAAAAAAHAAAAAgAAAAAAAAAHAAUAAgAAAAAAAAAHAAYAAgAAAAAAAAAIAAAAAgAAAAAAAAAIAAUAAgAAAAAAAAAIAAYAAgAAAAAAAAAJAAAAAgAAAAAAAAAJAAEAAgAAAAAAAAAJAAIAAgAAAAAAAAAJAAMAAgAAAAAAAAAJAAQAAgAAAAAAAAAJAAUAAgAAAAAAAAAJAAYAAgAAAAAAAAA=")
+tile_set = SubResource("TileSet_i88o1")
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1520384911]
+
+[node name="Left" type="CollisionShape2D" parent="Bounds" unique_id=1290455172]
+shape = SubResource("Bound_left")
+
+[node name="Right" type="CollisionShape2D" parent="Bounds" unique_id=1702938121]
+shape = SubResource("Bound_right")
+
+[node name="Exit" type="Area2D" parent="." unique_id=1776514426]
+position = Vector2(576, 512)
+script = ExtResource("6_exit")
+building_name = "Exit to Campus"
+scene_name = "res://node_2d.tscn"
+
+[node name="Door" type="Sprite2D" parent="Exit" unique_id=1838201647]
+z_index = -1
+texture = ExtResource("7_door")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Exit" unique_id=628210811]
+shape = SubResource("CircleShape2D_exit")
+
+[node name="Label" type="Label" parent="Exit" unique_id=1099792053]
+offset_left = -60.0
+offset_top = -70.0
+offset_right = 60.0
+offset_bottom = -47.0
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="Exit" unique_id=1630320905]
+one_shot = true
+
+[node name="CharacterBody2D" parent="." unique_id=1914306016 instance=ExtResource("1_vsjny")]
+y_sort_enabled = true
+position = Vector2(576, 420)

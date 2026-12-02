@@ -39,6 +39,8 @@ var arc := 1
 var actions_today := 0
 var final_battle_accepted := false
 var opponent_type := 0  # read by the battle scene
+var last_building := ""  # scene the player last walked out of (campus spawns them at its door)
+var opponent_name := ""  # name shown in battle ("" = the professor type's own name)
 var allocation_next_scene := CAMPUS_SCENE  # where the allocation screen goes after Confirm
 var debug_mode := false  # toggled with the ` key; shows the debug buttons in battle
 
@@ -65,12 +67,13 @@ func _input(event: InputEvent) -> void:
 func new_game(p_name: String, p_course := "IT") -> void:
 	player_name = p_name
 	course = p_course
+	last_building = ""
 	choices.clear()
 	student = Student.new(p_name)
 	cafeteria = CafeteriaStaff.new()
 	secretary = Secretary.new()
 	# Example entries. Teammates: register the real professors and rooms here.
-	secretary.register_person("Prof. Chill", "the Bunzel building")
+	secretary.register_person("Sir Khent", "the Bunzel building")
 	secretary.register_person("%s Coordinator" % course, "the department office in Bunzel")
 	day = 1
 	arc = 1
@@ -183,8 +186,9 @@ func load_checkpoint() -> void:
 # --- Battle flow --------------------------------------------------------------
 
 ## Opens the battle scene against the given opponent (0 Chill, 1 Strict, 2 Terror, 3 Dean).
-func start_battle(type: int) -> void:
+func start_battle(type: int, p_name := "") -> void:
 	opponent_type = type
+	opponent_name = p_name
 	if type == DEAN_OPPONENT:
 		final_battle_accepted = true
 	var current := get_tree().current_scene

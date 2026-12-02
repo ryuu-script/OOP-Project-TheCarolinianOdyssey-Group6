@@ -28,6 +28,8 @@ var remaining: int
 ## true: counts down once per battle. false: counts down once per turn of its owner.
 var per_battle: bool
 var source: String
+## Picture shown on the buff icon (e.g. the cafeteria item), or "" for a plain box.
+var icon_path := ""
 
 
 func _init(p_kind: Kind, p_amount: int, p_remaining: int, p_per_battle := false, p_source := "") -> void:

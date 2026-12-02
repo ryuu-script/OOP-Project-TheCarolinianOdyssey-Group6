@@ -8,6 +8,9 @@ const MAX_ROLLS_PER_DAY := 3
 const STRENGTH_BOOST := 3
 const INTELLIGENCE_BOOST := 3
 const HP_BOOST := 2
+const ITEM_STRENGTH := "res://assets/items/food/png/buff_strength.png"  # iced coffee
+const ITEM_INTELLIGENCE := "res://assets/items/food/png/buff_intelligence.png"  # noodles
+const ITEM_HEALTH := "res://assets/items/food/png/buff_health.png"  # burger
 
 var _rolls_today := 0
 
@@ -28,14 +31,19 @@ func interact(student: Student) -> Array:
 	_rolls_today += 1
 	match randi_range(0, 2):
 		0:
-			student.add_strength_buff(STRENGTH_BOOST, 1)
-			return _say("Coffee! +%d strength for one battle." % STRENGTH_BOOST)
+			student.add_strength_buff(STRENGTH_BOOST, 1, "Iced Coffee", ITEM_STRENGTH)
+			return _serve(ITEM_STRENGTH, "Iced coffee! +%d strength for one battle." % STRENGTH_BOOST)
 		1:
-			student.add_intelligence_buff(INTELLIGENCE_BOOST, 1)
-			return _say("Sugar rush! +%d intelligence for one battle." % INTELLIGENCE_BOOST)
+			student.add_intelligence_buff(INTELLIGENCE_BOOST, 1, "Noodles", ITEM_INTELLIGENCE)
+			return _serve(ITEM_INTELLIGENCE, "Noodles! +%d intelligence for one battle." % INTELLIGENCE_BOOST)
 		_:
 			student.add_max_hp(HP_BOOST)
-			return _say("Burger! +%d max HP for good." % HP_BOOST)
+			return _serve(ITEM_HEALTH, "Burger! +%d max HP for good." % HP_BOOST)
+
+
+## A line where the item being served is shown in the portrait spot.
+func _serve(item_path: String, text: String) -> Array:
+	return [{"speaker": display_name, "text": text, "portrait": item_path}]
 
 
 ## Call when the calendar moves to the next day.

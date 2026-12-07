@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://cnkbwxhnibrcc"]
 
 [ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://professor_npc.tscn" id="7_prof"]
+[ext_resource type="PackedScene" path="res://npc_actor.tscn" id="8_npc"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oldroom_door_bottom.png" id="tex_1"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_left.png" id="tex_2"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/room_glasspane_right.png" id="tex_3"]
@@ -262,3 +264,18 @@ offset = Vector2(0, -84)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/TV"]
 position = Vector2(0, -39)
 shape = SubResource("Shape_3")
+
+[node name="FrFilo" parent="." instance=ExtResource("7_prof")]
+position = Vector2(700, 250)
+professor_id = "filo"
+
+[node name="TheDean" parent="." instance=ExtResource("7_prof")]
+position = Vector2(450, 250)
+professor_id = "dean"
+
+[node name="Upperclassman" parent="." instance=ExtResource("8_npc")]
+position = Vector2(200, 300)
+kind = 7
+display_name = "Upperclassman"
+sprite_path = "res://assets/characters/student/png/student_female_civilian.png"
+lines = Array[String](["First year? Welcome to the lecture hall.", "Fr. Filo loves surprise exams. Always come prepared.", "Every arc you finish gives you skill points. Press Tab to see your stats."])

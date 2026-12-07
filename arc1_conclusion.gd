@@ -5,7 +5,7 @@ extends RefCounted
 ## Sam is a proposed recurring NPC, still subject to group approval.
 
 const SAM := "Sam"
-const SAM_PORTRAIT := ""  # set to e.g. "res://assets/portraits/sam.png" when there is art
+const SAM_PORTRAIT := "res://assets/characters/student/png/npc_sam.png"
 
 
 static func _sam(text: String) -> Dictionary:

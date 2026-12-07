@@ -1,6 +1,6 @@
 class_name StrictProfessor
 extends Professor
-## Fr. Filo. Middle HP and stats. Alternates a normal question with a heavy surprise exam,
+## Strict type (Fr. Filo). Middle HP and stats. Alternates a normal question with a heavy surprise exam,
 ## so every second turn is the one to Block.
 
 

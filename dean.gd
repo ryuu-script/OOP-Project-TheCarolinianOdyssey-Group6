@@ -24,9 +24,9 @@ func get_class_label() -> String:
 	return "dean"
 
 
-# No Dean art yet: don't reuse Ms. Peña's sprite from TerrorProfessor.
+# The Dean has his own sprite (not the one he would inherit from TerrorProfessor).
 func get_sprite_path() -> String:
-	return ""
+	return "res://assets/characters/professor/png/prof_dean.png"
 
 
 func get_attack_damage() -> int:

@@ -1,41 +1,54 @@
 extends Area2D
 ## A professor standing in a room. Click on them to talk, then the battle starts.
-## Drop professor_npc.tscn into any room and set these in the Inspector.
+## Drop professor_npc.tscn into any room and pick who it is with professor_id.
+## Their name, type (Chill/Strict/Terror/Dean), sprite and lines come from Faculty.
 ##
-## The name and sprite come from the professor type (Professor.create()):
-## Chill = Sir Khent, Strict = Fr. Filo, Terror = Ms. Peña, Dean = The Dean (no art yet).
+## Before the Dean fight the player is asked to confirm, because accepting it
+## closes the cafeteria (no more buffs).
 
-## Leave empty to use the type's own name.
-@export var professor_name := ""
-@export_enum("Chill", "Strict", "Terror", "Dean") var opponent_type := 0
+@export_enum("khent", "bobby", "gran", "karen", "filo", "pena", "godwynn", "dean") var professor_id: String = "khent"
 ## Leave empty to use the professor's sprite as the dialogue portrait.
 @export_file("*.png") var portrait_path := ""
-@export var intro_lines: Array[String] = [
-	"So you want to pass my class, {player}?",
-	"Let's see what you've got.",
-]
+
+const DEAN_CHOICE := "dean_accept"
 
 @onready var label: Label = $Label
 @onready var sprite: CharacterSprite = $Sprite2D
 
-var _name := ""
+var _info := {}
 var _portrait := ""
 
 
 func _ready() -> void:
-	var professor := Professor.create(opponent_type)
-	_name = professor_name if professor_name != "" else professor.display_name
-	_portrait = portrait_path if portrait_path != "" else professor.get_sprite_path()
-	label.text = _name
-	sprite.show_sheet(professor.get_sprite_path())
+	_info = Faculty.get_info(professor_id)
+	# The Dean only shows up in the last arc.
+	if GameState.arc < int(_info["from_arc"]):
+		queue_free()
+		return
+	_portrait = portrait_path if portrait_path != "" else str(_info["sprite"])
+	label.text = _info["name"]
+	sprite.show_sheet(_info["sprite"])
 
 
 # Called by the player (character_body_2d.gd) when they click on this area.
 func interact() -> void:
 	if Dialogue.is_active:
 		return
+	var type: int = _info["type"]
+	var key := "rematch" if GameState.has_defeated(professor_id) else "intro"
 	var lines: Array = []
-	for text in intro_lines:
-		lines.append({"speaker": _name, "text": text, "portrait": _portrait})
+	for text in _info[key]:
+		lines.append(_say(text))
+	if type == GameState.DEAN_OPPONENT:
+		lines.append(Story.choice(DEAN_CHOICE, ["I'm ready.", "Not yet."], [
+			[_say("Then let us begin.")],
+			[_say("Come back when you are ready. But know this: once you accept, the cafeteria will not serve you anymore.")],
+		]))
 	await Dialogue.play(lines)
-	GameState.start_battle(opponent_type, _name)
+	if type == GameState.DEAN_OPPONENT and GameState.get_choice(DEAN_CHOICE) != 0:
+		return
+	GameState.start_battle(type, _info["name"], professor_id)
+
+
+func _say(text: String) -> Dictionary:
+	return {"speaker": _info["name"], "text": text, "portrait": _portrait}

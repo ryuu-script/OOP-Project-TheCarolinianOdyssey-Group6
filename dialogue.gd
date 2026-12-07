@@ -12,8 +12,9 @@ extends CanvasLayer
 ## - "portrait" is optional. If it is missing or the file doesn't exist, the portrait is hidden.
 ## - {player}/{player_name} become the player's name, {course}/{chosen_course} their course.
 ## - Click or press Space/Enter to show the full line, then to go to the next one.
-## - Choices: click an answer or press its number key. The player says the answer,
-##   then that branch plays, then the lines after the choice continue.
+## - Choices: click an answer or press its number key (1-9, 0 for the 10th). The player
+##   says the answer (or the matching "say" text), then that branch plays, then the
+##   lines after the choice continue. More than 4 answers are shown in two columns.
 ## - The player can't move while is_active is true.
 
 signal finished
@@ -30,7 +31,7 @@ var _panel: PanelContainer
 var _portrait: TextureRect
 var _name_label: Label
 var _text_label: RichTextLabel
-var _choice_box: VBoxContainer
+var _choice_box: GridContainer
 var _hint_label: Label
 
 var _lines: Array = []
@@ -65,7 +66,7 @@ func _input(event: InputEvent) -> void:
 		# Mouse clicks go to the answer buttons; number keys pick an answer.
 		var key := event as InputEventKey
 		if key != null and key.pressed and not key.echo:
-			var number := key.keycode - KEY_1
+			var number: int = 9 if key.keycode == KEY_0 else key.keycode - KEY_1
 			if number >= 0 and number < _choice_box.get_child_count():
 				_pick(number)
 				get_viewport().set_input_as_handled()
@@ -91,6 +92,7 @@ func _show_line() -> void:
 		_text_label.text = _fill(str(line.get("text", "")))
 	_text_label.visible = true
 	_choice_box.visible = false
+	_panel.offset_top = -BOX_HEIGHT
 	_text_label.visible_ratio = 0.0
 	_hint_label.text = "Click or press Space"
 	_hint_label.visible = false
@@ -138,16 +140,22 @@ func _show_choice(line: Dictionary) -> void:
 		_choice_box.remove_child(child)
 		child.queue_free()
 	var options: Array = line["choice"]
+	_choice_box.columns = 1 if options.size() <= 4 else 2
 	for i in options.size():
 		var button := Button.new()
-		button.text = "%d.  %s" % [i + 1, _fill(str(options[i]))]
+		button.text = "%d.  %s" % [(i + 1) % 10, _fill(str(options[i]))]
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		button.focus_mode = Control.FOCUS_NONE  # so Space can't pick an answer by accident
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.add_theme_font_size_override("font_size", 16)
 		button.pressed.connect(_pick.bind(i))
 		_choice_box.add_child(button)
+	# Grow the box upward when there are many rows of answers.
+	var rows := ceili(options.size() / float(_choice_box.columns))
+	_panel.offset_top = -maxf(BOX_HEIGHT, 120.0 + rows * 34.0)
 	_choice_box.visible = true
-	_hint_label.text = "Click an answer or press 1-%d" % options.size()
+	var last_key := "0" if options.size() >= 10 else str(options.size())
+	_hint_label.text = "Click an answer or press 1-%s" % last_key
 	_hint_label.visible = true
 
 
@@ -164,17 +172,28 @@ func _pick(index: int) -> void:
 	choice_made.emit(id, index)
 
 	# Replace the choice with: the player saying the answer, then that branch.
-	var inserted: Array = [Story.me(str(options[index]))]
+	# A "say" list can give the words the player actually says ("" = say nothing).
+	var spoken := str(options[index])
+	var say: Array = line.get("say", [])
+	if index < say.size():
+		spoken = str(say[index])
+	var inserted: Array = []
+	if spoken != "":
+		inserted.append(Story.me(spoken))
 	if index < branches.size():
 		inserted.append_array(branches[index])
 	var before := _lines.slice(0, _index)
 	var after := _lines.slice(_index + 1)
 	_lines = before + inserted + after
-	_show_line()
+	if _index >= _lines.size():
+		_close()  # nothing left to say after this answer
+	else:
+		_show_line()
 
 
 func _close() -> void:
 	_panel.visible = false
+	_panel.offset_top = -BOX_HEIGHT
 	_choice_box.visible = false
 	is_active = false
 	_choosing = false
@@ -256,9 +275,10 @@ func _build_ui() -> void:
 	_text_label.add_theme_font_size_override("italics_font_size", 22)
 	column.add_child(_text_label)
 
-	_choice_box = VBoxContainer.new()
+	_choice_box = GridContainer.new()
 	_choice_box.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_choice_box.add_theme_constant_override("separation", 2)
+	_choice_box.add_theme_constant_override("h_separation", 6)
+	_choice_box.add_theme_constant_override("v_separation", 2)
 	_choice_box.visible = false
 	column.add_child(_choice_box)
 

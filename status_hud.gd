@@ -1,38 +1,53 @@
 extends CanvasLayer
 ## Status display outside of battle. Registered as the "StatusHUD" autoload.
 ##
-## - A small strip in the top-right corner: the current day and a [Tab] hint.
-## - Press Tab to open the full status panel (HP, STR, INT, skill points, buffs).
-##   Tab or Esc closes it.
-## It only reads GameState; it never changes anything. Hidden in battles, on the
-## name entry and stat allocation screens, which show their own numbers.
+## - A small strip in the top-right corner: the current day and the key hints.
+## - Under it, the quest list of the current arc. Press Q to hide or show it.
+## - Press Tab to open the full status panel (HP, STR, INT, skill points, buffs,
+##   quests). Tab or Esc closes it.
+## - A short "Quest complete" message pops up at the top when a quest is done.
+## It only reads GameState; it never changes anything. Hidden in battles and on the
+## name entry, stat allocation, arc complete and ending screens.
 
 const BG := Color(0.05, 0.15, 0.08, 0.9)
 const GOLD := Color(0.85, 0.7, 0.2)
 const TEXT := Color(0.95, 0.9, 0.7)
+const DONE_COLOR := "#8fd18f"
+const TODO_COLOR := "#f2e6b3"
+const TOAST_SECONDS := 2.5
 
 var _strip: PanelContainer
 var _strip_info: Label
+var _quest_panel: PanelContainer
+var _quest_text: RichTextLabel
 var _panel: PanelContainer
 var _panel_text: Label
+var _toast: Label
+var _toast_tween: Tween
+var _quests_visible := true
 
 
 func _ready() -> void:
 	layer = 50  # above the game, below the dialogue box (layer 100)
 	_build_strip()
+	_build_quest_panel()
 	_build_panel()
+	_build_toast()
+	GameState.quests_changed.connect(_refresh_quests)
+	GameState.quest_completed.connect(_on_quest_completed)
+	_refresh_quests()
 
 
 func _process(_delta: float) -> void:
 	var hidden := _is_hidden_scene()
 	_strip.visible = not hidden
+	_quest_panel.visible = not hidden and _quests_visible and not GameState.quests.is_empty()
 	if hidden:
 		_panel.visible = false
 		return
-	var student := GameState.student
 	_strip_info.text = "Day %d" % GameState.day
 	if _panel.visible:
-		_panel_text.text = _status_text(student)
+		_panel_text.text = _status_text(GameState.student)
 
 
 func _input(event: InputEvent) -> void:
@@ -44,6 +59,11 @@ func _input(event: InputEvent) -> void:
 			return
 		_panel.visible = not _panel.visible
 		get_viewport().set_input_as_handled()
+	elif key.keycode == KEY_Q:
+		if _is_hidden_scene():
+			return
+		_quests_visible = not _quests_visible
+		get_viewport().set_input_as_handled()
 	elif key.keycode == KEY_ESCAPE and _panel.visible:
 		_panel.visible = false
 		get_viewport().set_input_as_handled()
@@ -53,7 +73,31 @@ func _is_hidden_scene() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
 		return true
-	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE, GameState.NAME_ENTRY_SCENE, GameState.ARC_COMPLETE_SCENE]
+	return scene.scene_file_path in [GameState.BATTLE_SCENE, GameState.ALLOCATION_SCENE, GameState.NAME_ENTRY_SCENE,
+		GameState.ARC_COMPLETE_SCENE, GameState.ENDING_SCENE]
+
+
+func _refresh_quests() -> void:
+	var lines: Array[String] = ["[color=#d9b33a]Arc %d: %s[/color]" % [GameState.arc, GameState.arc_title()]]
+	for quest in GameState.quests:
+		# [lb] and [rb] draw literal square brackets in a RichTextLabel.
+		if quest.is_done():
+			lines.append("[color=%s][lb]x[rb] %s[/color]" % [DONE_COLOR, quest.progress_text()])
+		else:
+			lines.append("[color=%s][lb] [rb] %s[/color]" % [TODO_COLOR, quest.progress_text()])
+	_quest_text.text = "\n".join(lines)
+
+
+func _on_quest_completed(description: String) -> void:
+	_toast.text = "Quest complete: %s" % description
+	_toast.modulate = Color(1, 1, 1, 1)
+	_toast.visible = true
+	if _toast_tween != null:
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(TOAST_SECONDS)
+	_toast_tween.tween_property(_toast, "modulate:a", 0.0, 0.6)
+	_toast_tween.tween_callback(func(): _toast.visible = false)
 
 
 func _status_text(student: Student) -> String:
@@ -73,6 +117,10 @@ func _status_text(student: Student) -> String:
 		lines.append("  none")
 	for effect in effects:
 		lines.append("  " + effect.describe())
+	lines.append("")
+	lines.append("Quests (Arc %d: %s):" % [GameState.arc, GameState.arc_title()])
+	for quest in GameState.quests:
+		lines.append("  %s %s" % ["[x]" if quest.is_done() else "[ ]", quest.progress_text()])
 	lines.append("")
 	lines.append("Tab or Esc to close")
 	return "\n".join(lines)
@@ -116,16 +164,40 @@ func _build_strip() -> void:
 	row.add_child(_strip_info)
 
 	var hint := _make_label(12)
-	hint.text = "[Tab]"
+	hint.text = "[Tab] Status  [Q] Quests"
 	hint.modulate = Color(1, 1, 1, 0.6)
 	row.add_child(hint)
+
+
+func _build_quest_panel() -> void:
+	_quest_panel = PanelContainer.new()
+	_quest_panel.add_theme_stylebox_override("panel", _make_style(2))
+	_quest_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quest_panel.anchor_left = 1.0
+	_quest_panel.anchor_right = 1.0
+	_quest_panel.offset_left = -332.0
+	_quest_panel.offset_right = -12.0
+	_quest_panel.offset_top = 54.0
+	_quest_panel.offset_bottom = 54.0
+	_quest_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	add_child(_quest_panel)
+
+	_quest_text = RichTextLabel.new()
+	_quest_text.bbcode_enabled = true
+	_quest_text.fit_content = true
+	_quest_text.scroll_active = false
+	_quest_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_quest_text.custom_minimum_size = Vector2(296, 0)
+	_quest_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quest_text.add_theme_font_size_override("normal_font_size", 13)
+	_quest_panel.add_child(_quest_text)
 
 
 func _build_panel() -> void:
 	_panel = PanelContainer.new()
 	_panel.visible = false
 	_panel.add_theme_stylebox_override("panel", _make_style(3))
-	_panel.custom_minimum_size = Vector2(340, 0)
+	_panel.custom_minimum_size = Vector2(420, 0)
 	_panel.set_anchors_preset(Control.PRESET_CENTER)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_panel.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -134,3 +206,17 @@ func _build_panel() -> void:
 
 	_panel_text = _make_label(16)
 	_panel.add_child(_panel_text)
+
+
+func _build_toast() -> void:
+	_toast = _make_label(20)
+	_toast.visible = false
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.add_theme_color_override("font_color", GOLD)
+	_toast.add_theme_color_override("font_outline_color", Color.BLACK)
+	_toast.add_theme_constant_override("outline_size", 6)
+	_toast.anchor_left = 0.0
+	_toast.anchor_right = 1.0
+	_toast.offset_top = 70.0
+	_toast.offset_bottom = 100.0
+	add_child(_toast)

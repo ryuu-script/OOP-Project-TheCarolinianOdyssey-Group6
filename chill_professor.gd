@@ -1,6 +1,6 @@
 class_name ChillProfessor
 extends Professor
-## Sir Khent. Lowest HP of the three types. Unpredictable but gentle: mostly plain lectures,
+## Chill type (Sir Khent, Sir Bobby, Sir Gran, Miss Karen). Lowest HP of the three types. Unpredictable but gentle: mostly plain lectures,
 ## sometimes a weak pop quiz, sometimes a coffee break that heals a little.
 
 var _lecture := DamageMove.new("Lecture")

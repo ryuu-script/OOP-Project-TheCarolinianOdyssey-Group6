@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://cdermpnvj3s2j"]
 
 [ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://professor_npc.tscn" id="7_prof"]
+[ext_resource type="PackedScene" path="res://npc_actor.tscn" id="8_npc"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/newroom_door_left.png" id="tex_1"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/room_glasspane_right.png" id="tex_2"]
 [ext_resource type="Texture2D" path="res://assets/room_objects/whiteboard_left.png" id="tex_3"]
@@ -184,3 +186,11 @@ offset = Vector2(0, -88)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Extinguisher"]
 position = Vector2(30, -15)
 shape = SubResource("Shape_4")
+
+[node name="MissKaren" parent="." instance=ExtResource("7_prof")]
+position = Vector2(300, 300)
+professor_id = "karen"
+
+[node name="SecurityGuard" parent="." instance=ExtResource("8_npc")]
+position = Vector2(560, 520)
+kind = 1

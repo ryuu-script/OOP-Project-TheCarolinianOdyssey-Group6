@@ -1,6 +1,6 @@
 class_name TerrorProfessor
 extends Professor
-## Ms. Peña. Highest HP and stats of the regular professors. The Dean extends this class.
+## Terror type (Ma'am Peña, Sir Godwynn). Highest HP and stats of the regular professors. The Dean extends this class.
 ## Pattern: a normal hit, then a wind-up turn, then a huge final exam.
 
 const BASE_HP := 80
@@ -10,7 +10,7 @@ const SPRITE := "res://assets/characters/professor/png/prof_ms-pena_terror.png"
 
 
 # The two scale arguments let Dean reuse these numbers (2x HP, 1.2x stats).
-func _init(p_name: String = "Ms. Peña", hp_scale: float = 1.0, stat_scale: float = 1.0) -> void:
+func _init(p_name: String = "Ma'am Peña", hp_scale: float = 1.0, stat_scale: float = 1.0) -> void:
 	super(
 		p_name,
 		roundi(BASE_HP * hp_scale),

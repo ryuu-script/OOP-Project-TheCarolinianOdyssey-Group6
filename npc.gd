@@ -24,10 +24,16 @@ func should_eject() -> bool:
 	return false
 
 
-## True if finishing this conversation ends the current story arc.
-## Only the course coordinators override this (end of Arc 1).
-func finishes_arc() -> bool:
-	return false
+## What to report to the quest list after a conversation ("" = nothing).
+## For example the secretary reports "secretary", the cafeteria "cafeteria".
+func get_quest_key() -> String:
+	return ""
+
+
+## For NPCs that appear only once per game: true when they are done for good
+## and can leave. The coordinator stays until it has actually enrolled you.
+func is_finished() -> bool:
+	return true
 
 
 ## One line of dialogue spoken by this NPC.

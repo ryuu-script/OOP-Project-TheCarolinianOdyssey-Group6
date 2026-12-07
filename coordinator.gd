@@ -3,8 +3,8 @@ class_name Coordinator
 extends NPC
 ## Abstract base for the three course coordinators (IT, CS, IS).
 ## Each coordinator has their own Arc 1 enrollment storyline, so subclasses supply
-## the course and their own script. After it, the shared Arc 1 conclusion (meeting Sam)
-## plays and Arc 1 is complete. Coordinators appear only once per game.
+## the course and their own script. Enrolling is the last Arc 1 requirement; after it,
+## the shared Arc 1 conclusion (meeting Sam) plays. Coordinators appear only once per game.
 ##
 ## INHERITANCE:  Coordinator extends NPC, then ITCoordinator etc. extend Coordinator.
 ## ABSTRACTION:  get_enrollment_lines() is declared here, written in each subclass.
@@ -23,15 +23,32 @@ func _init(p_name: String) -> void:
 @abstract func get_enrollment_lines() -> Array
 
 
+var _enrolled := false
+
+
+## Enrollment is the last requirement of Arc 1: until the others are done, the
+## coordinator only tells you what is still missing.
 func interact(_student: Student) -> Array:
-	var lines: Array = get_enrollment_lines().duplicate()
-	lines.append_array(Arc1Conclusion.get_lines())
-	return lines
+	var missing := GameState.missing_requirements("coordinator")
+	if not missing.is_empty():
+		var lines: Array = [_c("Hello! Before I can enroll you, you still need to finish your requirements:")]
+		for text in missing:
+			lines.append(_c("- %s." % text))
+		lines.append(_c("Come back when you're done. Next, please!"))
+		return lines
+	_enrolled = true
+	return get_enrollment_lines().duplicate()
 
 
-## Talking to your coordinator is the end of Arc 1.
-func finishes_arc() -> bool:
-	return true
+## Reported to the quest list once you are enrolled. The rest of Arc 1 (meeting
+## Sam) plays as the arc's conclusion, see StoryArcs.
+func get_quest_key() -> String:
+	return "coordinator" if _enrolled else ""
+
+
+## The coordinator only leaves for good after enrolling you.
+func is_finished() -> bool:
+	return _enrolled
 
 
 # --- Writing helpers for the subclasses -----------------------------------------

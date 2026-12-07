@@ -2,18 +2,22 @@ extends Node
 ## Global game state that survives scene changes.
 ## Registered as the "GameState" autoload (see [autoload] in project.godot).
 ##
-## It owns the player's Student, the day counter, the "once per game" flags, the
-## checkpoint used for Game Over, and the scene flow into and out of battles.
+## It owns the player's Student, the day counter, the quest list of the current arc,
+## the "once per game" flags, the checkpoint used for Game Over, and the scene flow
+## into and out of battles.
 
 signal day_advanced(day: int)
 signal game_completed
 signal debug_mode_changed(enabled: bool)
+signal quests_changed
+signal quest_completed(description: String)
 
 const CAMPUS_SCENE := "res://node_2d.tscn"
 const BATTLE_SCENE := "res://battle_scene.tscn"
 const ALLOCATION_SCENE := "res://stat_allocation.tscn"
 const NAME_ENTRY_SCENE := "res://name_entry.tscn"
 const ARC_COMPLETE_SCENE := "res://arc_complete.tscn"
+const ENDING_SCENE := "res://ending.tscn"
 const DEAN_OPPONENT := 3  # index of the Dean in control.gd's opponent list
 const ACTIONS_PER_DAY := 3  # placeholder: how many actions make a day pass
 const COURSE_NAMES := {
@@ -21,11 +25,15 @@ const COURSE_NAMES := {
 	"CS": "BS Computer Science",
 	"IS": "BS Information Systems",
 }
-## Titles for the "Arc complete" screen. Teammates: add the next arcs here.
+## Titles for the "Arc complete" screen. The quests of each arc are in story_arcs.gd.
 const ARC_TITLES := {
 	1: "A Brand New Beginning",
 	2: "The First Semester",
+	3: "The Second Semester",
+	4: "The Final Examination",
 }
+## Scenes where an arc's ending must not start (it waits until you are back on campus or in a room).
+const NO_STORY_SCENES := [BATTLE_SCENE, ALLOCATION_SCENE, NAME_ENTRY_SCENE, ARC_COMPLETE_SCENE, ENDING_SCENE]
 
 var player_name := "Student"
 var course := "IT"  # "IT", "CS" or "IS", picked on the name entry screen
@@ -38,7 +46,9 @@ var day := 1
 var arc := 1
 var actions_today := 0
 var final_battle_accepted := false
+var quests: Array[Quest] = []  # the current arc's quest list
 var opponent_type := 0  # read by the battle scene
+var opponent_id := ""  # Faculty id of the current opponent ("" in test battles)
 var last_building := ""  # scene the player last walked out of (campus spawns them at its door)
 var opponent_name := ""  # name shown in battle ("" = the professor type's own name)
 var allocation_next_scene := CAMPUS_SCENE  # where the allocation screen goes after Confirm
@@ -46,7 +56,10 @@ var debug_mode := false  # toggled with the ` key; shows the debug buttons in ba
 
 var _return_scene := CAMPUS_SCENE
 var _seen := {}  # keys already used by first_time()
+var _defeated := {}  # Faculty ids of professors the player has beaten
 var _checkpoint := {}
+var _arc_pending := false  # every quest is done: the arc ends as soon as it safely can
+var _finishing_arc := false
 
 
 func _ready() -> void:
@@ -64,6 +77,11 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _process(_delta: float) -> void:
+	if _arc_pending and not _finishing_arc and _can_tell_story_now():
+		_finish_arc()
+
+
 func new_game(p_name: String, p_course := "IT") -> void:
 	player_name = p_name
 	course = p_course
@@ -72,14 +90,15 @@ func new_game(p_name: String, p_course := "IT") -> void:
 	student = Student.new(p_name)
 	cafeteria = CafeteriaStaff.new()
 	secretary = Secretary.new()
-	# Example entries. Teammates: register the real professors and rooms here.
-	secretary.register_person("Sir Khent", "the Bunzel building")
-	secretary.register_person("%s Coordinator" % course, "the department office in Bunzel")
 	day = 1
 	arc = 1
 	actions_today = 0
 	final_battle_accepted = false
 	_seen.clear()
+	_defeated.clear()
+	_arc_pending = false
+	_finishing_arc = false
+	_start_arc_quests()
 	save_checkpoint()
 	day_advanced.emit(day)
 
@@ -101,12 +120,89 @@ func advance_day() -> void:
 	day_advanced.emit(day)
 
 
-## Finish a story arc: level up, earn 5 skill points, save a checkpoint, then show
-## the "Arc complete" screen. Its Continue button opens the allocation screen.
+# --- Quests and arcs ------------------------------------------------------------
+
+## Something happened that a quest may care about, e.g. ("talk", "secretary")
+## or ("defeat", "khent"). Every quest on the list decides for itself.
+func quest_event(event: String, target: String) -> void:
+	if event == "defeat" and target != "":
+		_defeated[target] = true
+	var changed := false
+	for quest in quests:
+		if quest.notify(event, target):
+			changed = true
+			if quest.is_done():
+				quest_completed.emit(quest.description)
+	if changed:
+		quests_changed.emit()
+		_check_arc_done()
+
+
+func has_defeated(id: String) -> bool:
+	return _defeated.has(id)
+
+
+func all_quests_done() -> bool:
+	for quest in quests:
+		if not quest.is_done():
+			return false
+	return not quests.is_empty()
+
+
+## Descriptions of the unfinished quests, except the one about except_target.
+## The coordinator uses this to list your missing enrollment requirements.
+func missing_requirements(except_target: String) -> Array[String]:
+	var missing: Array[String] = []
+	for quest in quests:
+		if not quest.is_done() and quest.target != except_target:
+			missing.append(quest.description)
+	return missing
+
+
+func arc_title() -> String:
+	return ARC_TITLES.get(arc, "")
+
+
+func _start_arc_quests() -> void:
+	quests = StoryArcs.quests_for(arc)
+	for quest in quests:
+		quest.sync()
+	quests_changed.emit()
+	_check_arc_done()
+
+
+func _check_arc_done() -> void:
+	# The last arc ends with the Dean fight itself (see finish_battle), not here.
+	if arc < StoryArcs.FINAL_ARC and all_quests_done():
+		_arc_pending = true
+
+
+func _can_tell_story_now() -> bool:
+	if Dialogue.is_active:
+		return false
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path != "" and not (scene.scene_file_path in NO_STORY_SCENES)
+
+
+## All quests done: play the arc's ending dialogue, then show the "Arc complete" screen.
+func _finish_arc() -> void:
+	_finishing_arc = true
+	var lines := StoryArcs.conclusion(arc)
+	if not lines.is_empty():
+		await Dialogue.play(lines)
+	_arc_pending = false
+	_finishing_arc = false
+	complete_arc()
+
+
+## Finish a story arc: level up, earn 5 skill points, start the next arc's quests,
+## save a checkpoint, then show the "Arc complete" screen (Continue opens the
+## skill point screen).
 func complete_arc() -> void:
 	var leveled := student.complete_arc()
 	last_arc_points = Student.POINTS_PER_ARC if leveled else 0
 	arc += 1
+	_start_arc_quests()
 	save_checkpoint()
 	get_tree().change_scene_to_file(ARC_COMPLETE_SCENE)
 
@@ -161,6 +257,9 @@ func buffs_available() -> bool:
 # --- Checkpoint (Game Over goes back to the start of the arc) -----------------
 
 func save_checkpoint() -> void:
+	var progress: Array[int] = []
+	for quest in quests:
+		progress.append(quest.get_progress())
 	_checkpoint = {
 		"student": student.to_dict(),
 		"day": day,
@@ -168,6 +267,8 @@ func save_checkpoint() -> void:
 		"actions_today": actions_today,
 		"seen": _seen.duplicate(),
 		"choices": choices.duplicate(),
+		"defeated": _defeated.duplicate(),
+		"quests": progress,
 	}
 
 
@@ -178,17 +279,27 @@ func load_checkpoint() -> void:
 	actions_today = _checkpoint["actions_today"]
 	_seen = _checkpoint["seen"].duplicate()
 	choices = _checkpoint["choices"].duplicate()
+	_defeated = _checkpoint["defeated"].duplicate()
+	quests = StoryArcs.quests_for(arc)
+	var progress: Array = _checkpoint["quests"]
+	for i in mini(quests.size(), progress.size()):
+		quests[i].set_progress(progress[i])
+	_arc_pending = false
 	final_battle_accepted = false
 	cafeteria.new_day()
+	quests_changed.emit()
+	_check_arc_done()
 	day_advanced.emit(day)  # refresh the day counter after a Game Over
 
 
 # --- Battle flow --------------------------------------------------------------
 
 ## Opens the battle scene against the given opponent (0 Chill, 1 Strict, 2 Terror, 3 Dean).
-func start_battle(type: int, p_name := "") -> void:
+## p_id is the professor's Faculty id, used by the quests ("Pass Sir Khent's class").
+func start_battle(type: int, p_name := "", p_id := "") -> void:
 	opponent_type = type
 	opponent_name = p_name
+	opponent_id = p_id
 	if type == DEAN_OPPONENT:
 		final_battle_accepted = true
 	var current := get_tree().current_scene
@@ -205,9 +316,10 @@ func finish_battle(won: bool) -> void:
 		return
 	student.end_battle()
 	student.heal(student.max_hp)  # winning a fight restores full health
+	quest_event("defeat", opponent_id)
 	if opponent_type == DEAN_OPPONENT:
 		game_completed.emit()
-		get_tree().change_scene_to_file(CAMPUS_SCENE)
+		get_tree().change_scene_to_file(ENDING_SCENE)
 		return
 	take_action()
 	get_tree().change_scene_to_file(_return_scene)

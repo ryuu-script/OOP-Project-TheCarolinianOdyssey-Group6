@@ -34,5 +34,7 @@ static func narrate(text: String) -> Dictionary:
 ## A choice. id is optional (use "" for none); when given, the answer is remembered in
 ## GameState.choices[id] so a later arc can react to it.
 ## branches[i] is the list of lines that plays when options[i] is picked.
-static func choice(id: String, options: Array, branches: Array) -> Dictionary:
-	return {"choice": options, "branches": branches, "id": id}
+## say (optional): what the player says for each option, if it should differ from the
+## button text ("" = the player says nothing).
+static func choice(id: String, options: Array, branches: Array, say: Array = []) -> Dictionary:
+	return {"choice": options, "branches": branches, "id": id, "say": say}

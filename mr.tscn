@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://ddo2dd4ahwtk0"]
 
 [ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://professor_npc.tscn" id="7_prof"]
+[ext_resource type="PackedScene" path="res://npc_actor.tscn" id="8_npc"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/newroom_door_bottom.png" id="tex_1"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_left.png" id="tex_2"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/room_glasspane_right.png" id="tex_3"]
@@ -115,3 +117,14 @@ offset = Vector2(0, -88)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Extinguisher"]
 position = Vector2(30, -15)
 shape = SubResource("Shape_3")
+
+[node name="SirGodwynn" parent="." instance=ExtResource("7_prof")]
+position = Vector2(576, 222)
+professor_id = "godwynn"
+
+[node name="StudentCouncil" parent="." instance=ExtResource("8_npc")]
+position = Vector2(380, 440)
+kind = 7
+display_name = "Student Council Officer"
+sprite_path = "res://assets/characters/student/png/npc_student_council.png"
+lines = Array[String](["Hi, {player}! I'm with the student council.", "Your quest list is in the top right corner. Press Q to hide it.", "Finish everything on it and the next part of your story begins!"])

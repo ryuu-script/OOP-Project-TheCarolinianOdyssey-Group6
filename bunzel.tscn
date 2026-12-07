@@ -204,7 +204,7 @@ shape = SubResource("Shape_4")
 
 [node name="Professor" parent="." unique_id=1097317892 instance=ExtResource("7_prof")]
 position = Vector2(576, 300)
-opponent_type = 1
+professor_id = "bobby"
 
 [node name="Cafeteria" parent="." unique_id=2049961453 instance=ExtResource("8_npc")]
 position = Vector2(680, 450)

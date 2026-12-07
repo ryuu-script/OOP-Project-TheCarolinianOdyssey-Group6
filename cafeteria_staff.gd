@@ -13,6 +13,7 @@ const ITEM_INTELLIGENCE := "res://assets/items/food/png/buff_intelligence.png"  
 const ITEM_HEALTH := "res://assets/items/food/png/buff_health.png"  # burger
 
 var _rolls_today := 0
+var _served := false  # did the last visit actually sell something?
 
 
 func _init() -> void:
@@ -24,11 +25,13 @@ func rolls_left() -> int:
 
 
 func interact(student: Student) -> Array:
+	_served = false
 	if not GameState.buffs_available():
 		return _say("We're closed. Go and face the Dean.")
 	if _rolls_today >= MAX_ROLLS_PER_DAY:
 		return _say("You've had enough for today. Come back tomorrow.")
 	_rolls_today += 1
+	_served = true
 	match randi_range(0, 2):
 		0:
 			student.add_strength_buff(STRENGTH_BOOST, 1, "Iced Coffee", ITEM_STRENGTH)
@@ -39,6 +42,10 @@ func interact(student: Student) -> Array:
 		_:
 			student.add_max_hp(HP_BOOST)
 			return _serve(ITEM_HEALTH, "Burger! +%d max HP for good." % HP_BOOST)
+
+
+func get_quest_key() -> String:
+	return "cafeteria" if _served else ""
 
 
 ## A line where the item being served is shown in the portrait spot.

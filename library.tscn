@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://ck6ytf6m3d5x6"]
 
 [ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://professor_npc.tscn" id="7_prof"]
+[ext_resource type="PackedScene" path="res://npc_actor.tscn" id="8_npc"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oldroom_door_bottom.png" id="tex_1"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_top.png" id="tex_2"]
 [ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_empty.png" id="tex_3"]
@@ -214,3 +216,27 @@ offset = Vector2(0, -88)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Extinguisher"]
 position = Vector2(30, -15)
 shape = SubResource("Shape_2")
+
+[node name="LibraryStaff" parent="." instance=ExtResource("8_npc")]
+position = Vector2(576, 230)
+kind = 7
+display_name = "Library Staff"
+sprite_path = "res://assets/characters/staff/png/library_staff.png"
+quest_key = "library_clearance"
+lines = Array[String](["Good morning! Clearance form? Let me check your record...", "No overdue books, no unpaid fines. You're cleared!", "And please keep your voice down inside the library."])
+
+[node name="SirGran" parent="." instance=ExtResource("7_prof")]
+position = Vector2(700, 300)
+professor_id = "gran"
+
+[node name="Sam" parent="." instance=ExtResource("8_npc")]
+position = Vector2(450, 330)
+kind = 8
+appears_from_arc = 2
+
+[node name="StudyingStudent" parent="." instance=ExtResource("8_npc")]
+position = Vector2(192, 330)
+kind = 7
+display_name = "Studying Student"
+sprite_path = "res://assets/characters/student/png/student_female_uniform.png"
+lines = Array[String](["Shh... I'm cramming for a quiz.", "Tip: eat at the cafeteria before a hard class. The food gives you a random buff."])

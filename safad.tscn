@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://br2h7lsvjqfnc"]
 
 [ext_resource type="PackedScene" path="res://room_base.tscn" id="1_base"]
+[ext_resource type="PackedScene" path="res://professor_npc.tscn" id="7_prof"]
+[ext_resource type="PackedScene" path="res://npc_actor.tscn" id="8_npc"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oldroom_door_right.png" id="tex_1"]
 [ext_resource type="Texture2D" path="res://assets/room_blocks/doors/oom_glasspane_top.png" id="tex_2"]
 [ext_resource type="Texture2D" path="res://assets/room_objects/oldroom_table_pc_solo.png" id="tex_3"]
@@ -197,3 +199,14 @@ offset = Vector2(0, -88)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Furniture/Extinguisher"]
 position = Vector2(30, -15)
 shape = SubResource("Shape_3")
+
+[node name="MaamPena" parent="." instance=ExtResource("7_prof")]
+position = Vector2(576, 505)
+professor_id = "pena"
+
+[node name="ArchitectureStudent" parent="." instance=ExtResource("8_npc")]
+position = Vector2(288, 300)
+kind = 7
+display_name = "Architecture Student"
+sprite_path = "res://assets/characters/student/png/npc_student_architecture.png"
+lines = Array[String](["Plates, plates, and more plates. I haven't slept in two days.", "Ma'am Peña is tough but fair. Come prepared."])

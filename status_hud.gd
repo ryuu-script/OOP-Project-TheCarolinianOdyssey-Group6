@@ -23,6 +23,7 @@ var _quest_text: RichTextLabel
 var _panel: PanelContainer
 var _panel_text: Label
 var _toast: Label
+var _controls: Label
 var _toast_tween: Tween
 var _quests_visible := true
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 	_build_quest_panel()
 	_build_panel()
 	_build_toast()
+	_build_controls()
 	GameState.quests_changed.connect(_refresh_quests)
 	GameState.quest_completed.connect(_on_quest_completed)
 	_refresh_quests()
@@ -41,6 +43,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var hidden := _is_hidden_scene()
 	_strip.visible = not hidden
+	_controls.visible = not hidden
 	_quest_panel.visible = not hidden and _quests_visible and not GameState.quests.is_empty()
 	if hidden:
 		_panel.visible = false
@@ -164,7 +167,7 @@ func _build_strip() -> void:
 	row.add_child(_strip_info)
 
 	var hint := _make_label(12)
-	hint.text = "[Tab] Status  [Q] Quests"
+	hint.text = "[Tab] Status"
 	hint.modulate = Color(1, 1, 1, 0.6)
 	row.add_child(hint)
 
@@ -220,3 +223,19 @@ func _build_toast() -> void:
 	_toast.offset_top = 70.0
 	_toast.offset_bottom = 100.0
 	add_child(_toast)
+
+
+# Small controls reminder in the bottom-left corner.
+func _build_controls() -> void:
+	_controls = _make_label(13)
+	_controls.text = "WASD / Arrows: Move    Enter: Talk / Enter    Tab: Status    Q: Quests"
+	_controls.modulate = Color(1, 1, 1, 0.75)
+	_controls.add_theme_color_override("font_outline_color", Color.BLACK)
+	_controls.add_theme_constant_override("outline_size", 4)
+	_controls.anchor_top = 1.0
+	_controls.anchor_bottom = 1.0
+	_controls.offset_left = 10.0
+	_controls.offset_top = -26.0
+	_controls.offset_right = 600.0
+	_controls.offset_bottom = -6.0
+	add_child(_controls)

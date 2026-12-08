@@ -63,7 +63,29 @@ var _finishing_arc := false
 
 
 func _ready() -> void:
+	_setup_controls()
 	new_game(player_name)
+
+
+## Key bindings, added in code so they work without editing the Input Map.
+## One action can have several keys: WASD and the arrow keys both move.
+const CONTROLS := {
+	"move_left": [KEY_A, KEY_LEFT],
+	"move_right": [KEY_D, KEY_RIGHT],
+	"move_up": [KEY_W, KEY_UP],
+	"move_down": [KEY_S, KEY_DOWN],
+	"interact": [KEY_ENTER, KEY_KP_ENTER],
+}
+
+
+func _setup_controls() -> void:
+	for action in CONTROLS:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for keycode in CONTROLS[action]:
+			var key := InputEventKey.new()
+			key.keycode = keycode
+			InputMap.action_add_event(action, key)
 
 
 # Press ` (the backtick key, left of 1) anywhere to turn debug mode on or off.

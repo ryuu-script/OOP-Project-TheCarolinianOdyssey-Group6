@@ -46,6 +46,7 @@
 [ext_resource type="Script" uid="uid://bkh5k58y7gxbk" path="res://Combat_TargetSelect.gd" id="34_bgrbw"]
 [ext_resource type="Script" uid="uid://b8am207lf6ker" path="res://Combat_TurnLock.gd" id="37_guwvq"]
 [ext_resource type="Texture2D" uid="uid://bhp7nlyx78c4x" path="res://assets/Combat/battle anims/heal-sheet.png" id="38_heal"]
+[ext_resource type="Texture2D" uid="uid://cwt4axbunyny2" path="res://assets/characters/staff/png/security_guard.png" id="39_guard"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=854705914]
 
@@ -85,8 +86,9 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("9_xlprx")
-guard_a_texture = ExtResource("6_0efet")
-guard_b_texture = ExtResource("6_0efet")
+guard_a_texture = ExtResource("39_guard")
+guard_b_texture = ExtResource("39_guard")
+flip_guards = true
 background_texture = ExtResource("10_mgmvo")
 boss_music = ExtResource("11_g3ys6")
 

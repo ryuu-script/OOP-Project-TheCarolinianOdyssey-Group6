@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://duws6hxyo62h6"
+path="res://.godot/imported/Fanfare_1.mp3-cb7e1d527709c569696b12b8a9cd0f1d.mp3str"
+
+[deps]
+
+source_file="res://assets/Combat/sick tunes/Fanfare_1.mp3"
+dest_files=["res://.godot/imported/Fanfare_1.mp3-cb7e1d527709c569696b12b8a9cd0f1d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

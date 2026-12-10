@@ -10,24 +10,18 @@ var _clicked := false
 func _ready() -> void:
 	print("hello")
 
-# Enter (the "interact" action, see GameState._setup_controls) talks to people and
-# enters buildings. A left click still works for talking to people.
-# It is remembered here and handled once in _physics_process. The dialogue box
-# consumes its own input, so advancing a dialogue never reaches this function.
-var _clicked_mouse := false
-
+# A click (or the "interact" key, Enter) is remembered here and handled once in
+# _physics_process. The dialogue box consumes its own clicks, so clicking through
+# dialogue never reaches this function.
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		_clicked = true
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif event.is_action_pressed("interact") and not event.is_echo():
 		_clicked = true
-		_clicked_mouse = true
 
 func _physics_process(delta: float) -> void:
 	var clicked := _clicked
-	var by_mouse := _clicked_mouse
 	_clicked = false
-	_clicked_mouse = false
 
 	# Stand still while a dialogue is open.
 	if Dialogue.is_active:
@@ -35,7 +29,8 @@ func _physics_process(delta: float) -> void:
 		animated_sprite.play("idle")
 		return
 
-	# Direction inputs: WASD or the arrow keys (both are bound to the move_* actions)
+	# Direction inputs
+	# move_* actions come from GameState.CONTROLS (WASD + arrow keys).
 	var direction := Input.get_axis("move_left", "move_right")
 	var direction_y := Input.get_axis("move_up", "move_down")
 
@@ -66,5 +61,5 @@ func _physics_process(delta: float) -> void:
 			if clicked:
 				if x.has_method("interact"):
 					x.interact()  # NPCs (professors, later the others)
-				elif x.has_method("change_scene") and not by_mouse:
-					x.change_scene()  # building doors and exits: Enter only
+				elif x.has_method("change_scene"):
+					x.change_scene()  # building doors and exits

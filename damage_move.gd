@@ -24,3 +24,7 @@ func intent_text() -> String:
 	if multiplier >= 1.5:
 		return "%s (heavy hit!)" % display_name
 	return display_name
+
+
+func targets_enemy() -> bool:
+	return true

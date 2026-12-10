@@ -18,3 +18,11 @@ func use(user: Character, _target: Character) -> String:
 	if gained <= 0:
 		return "%s uses %s, but is already in top shape." % [user.display_name, display_name]
 	return "%s uses %s and recovers %d HP." % [user.display_name, display_name, gained]
+
+
+## Resting at full HP would waste the once-per-battle use, so it is blocked.
+func blocked_reason(user: Character) -> String:
+	var reason: String = super(user)
+	if reason == "" and user.hp >= user.max_hp:
+		return "Already at full HP. Save %s for later." % display_name
+	return reason

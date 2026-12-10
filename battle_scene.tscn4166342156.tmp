@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://bvledy7h4o442"]
+
+[ext_resource type="Script" uid="uid://lvebrba3418n" path="res://control.gd" id="1_0qrqu"]
+[ext_resource type="Script" uid="uid://bn7v10puyoxhw" path="res://combat_symbol.gd" id="2_gf131"]
+[ext_resource type="Script" uid="uid://2de43bg48p4f" path="res://CombatSubmenu.gd" id="3_sl17i"]
+[ext_resource type="Script" uid="uid://y1e47b16y0lk" path="res://combatUI.gd" id="4_x5h4l"]
+[ext_resource type="Script" uid="uid://dna47pwpoh1e1" path="res://combat_transition.gd" id="5_vtmj2"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=854705914]
+
+[node name="Control" type="Control" parent="." unique_id=164979335]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_0qrqu")
+
+[node name="teacher" type="ProgressBar" parent="Control" unique_id=754072158]
+layout_mode = 0
+offset_left = 255.0
+offset_top = 23.0
+offset_right = 508.0
+offset_bottom = 50.0
+value = 30.0
+
+[node name="attack" type="Button" parent="Control" unique_id=1068197808]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 252.0
+offset_right = 177.0
+offset_bottom = 283.0
+text = "attack"
+
+[node name="block" type="Button" parent="Control" unique_id=770716308]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 253.0
+offset_right = 297.0
+offset_bottom = 284.0
+text = "block"
+
+[node name="student" type="ProgressBar" parent="Control" unique_id=1775578633]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 162.0
+offset_right = 260.0
+offset_bottom = 189.0
+max_value = 500.0
+value = 500.0
+
+[node name="Label" type="Label" parent="Control" unique_id=222255865]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 216.0
+offset_right = 573.0
+offset_bottom = 239.0
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="Control" unique_id=1664100225]
+one_shot = true
+
+[node name="Combat_Symbol" type="Control" parent="Control" unique_id=1078180191]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_gf131")
+
+[node name="Combat_Submenu" type="Control" parent="Control" unique_id=1463282091]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_sl17i")
+
+[node name="Combat_UI" type="Node" parent="Control" unique_id=603852988]
+script = ExtResource("4_x5h4l")
+
+[node name="Combat_Transition" type="Control" parent="Control" unique_id=295492035]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_vtmj2")

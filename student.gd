@@ -11,6 +11,10 @@ const MAX_LEVEL := 5
 const STARTING_POINTS := 10  # to be tuned after a few test games
 const POINTS_PER_ARC := 5
 const HP_PER_POINT := 5
+## The level each move unlocks at (Attack and Block are there from level 1).
+const HEAVY_STRIKE_LEVEL := 2
+const FOCUS_LEVEL := 3
+const REST_LEVEL := 4
 
 var level := 1
 var skill_points := STARTING_POINTS
@@ -31,13 +35,25 @@ func get_attack_damage() -> int:
 ## unlock_all is only for debug testing.
 func create_moves(unlock_all := false) -> Array[Move]:
 	var moves: Array[Move] = [DamageMove.new("Attack"), BlockMove.new()]
-	if level >= 2 or unlock_all:
+	if level >= HEAVY_STRIKE_LEVEL or unlock_all:
 		moves.append(DamageMove.new("Heavy Strike", 2.0, 3))
-	if level >= 3 or unlock_all:
+	if level >= FOCUS_LEVEL or unlock_all:
 		moves.append(FocusMove.new())
-	if level >= 4 or unlock_all:
+	if level >= REST_LEVEL or unlock_all:
 		moves.append(RestMove.new("Rest", 15, 1))
 	return moves
+
+
+## The level a move unlocks at, for the "unlocks at Level X" message in battle.
+static func unlock_level(move_name: String) -> int:
+	match move_name:
+		"Heavy Strike":
+			return HEAVY_STRIKE_LEVEL
+		"Focus":
+			return FOCUS_LEVEL
+		"Rest":
+			return REST_LEVEL
+	return 1
 
 
 ## Called when the player finishes a story arc: next level and 5 more skill points.

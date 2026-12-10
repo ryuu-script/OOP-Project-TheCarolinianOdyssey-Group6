@@ -11,6 +11,8 @@ extends Area2D
 @export_file("*.png") var portrait_path := ""
 
 const DEAN_CHOICE := "dean_accept"
+## Name color by type (Chill, Strict, Terror, Dean). The black outline is set in professor_npc.tscn.
+const NAME_COLORS := [Color(0.55, 1.0, 0.55), Color(1.0, 0.75, 0.3), Color(1.0, 0.42, 0.42), Color(0.85, 0.6, 1.0)]
 
 @onready var label: Label = $Label
 @onready var sprite: CharacterSprite = $Sprite2D
@@ -27,6 +29,9 @@ func _ready() -> void:
 		return
 	_portrait = portrait_path if portrait_path != "" else str(_info["sprite"])
 	label.text = _info["name"]
+	var type: int = _info["type"]
+	if type >= 0 and type < NAME_COLORS.size():
+		label.add_theme_color_override("font_color", NAME_COLORS[type])
 	sprite.show_sheet(_info["sprite"])
 
 
@@ -47,6 +52,7 @@ func interact() -> void:
 	await Dialogue.play(lines)
 	if type == GameState.DEAN_OPPONENT and GameState.get_choice(DEAN_CHOICE) != 0:
 		return
+	GameState.set_meta("opponent_professor_id", professor_id)   # the battle uses this to pick the sprite
 	GameState.start_battle(type, _info["name"], professor_id)
 
 

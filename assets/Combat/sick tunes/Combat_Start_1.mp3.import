@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cg6bghpqle558"
+path="res://.godot/imported/Combat_Start_1.mp3-0896d1c877061aa8737c7fa3b250df34.mp3str"
+
+[deps]
+
+source_file="res://assets/Combat/sick tunes/Combat_Start_1.mp3"
+dest_files=["res://.godot/imported/Combat_Start_1.mp3-0896d1c877061aa8737c7fa3b250df34.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

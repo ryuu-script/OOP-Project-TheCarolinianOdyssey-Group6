@@ -65,3 +65,20 @@ func button_text() -> String:
 ## What the enemy's intent label says when this is their next move.
 func intent_text() -> String:
 	return display_name
+
+
+## Why the move can't be used right now, or "" if it can.
+## The battle wheel shows this text instead of wasting the player's turn.
+## POLYMORPHISM: subclasses can add their own reasons (see RestMove).
+func blocked_reason(_user: Character) -> String:
+	if _cooldown_left > 0:
+		return "%s is recharging (%d more turn%s)." % [display_name, _cooldown_left, "" if _cooldown_left == 1 else "s"]
+	if max_uses > 0 and _uses >= max_uses:
+		return "%s was already used this battle." % display_name
+	return ""
+
+
+## True if the move hits an enemy. In the Dean fight the wheel only asks
+## "who do you want to attack?" for these (Focus, Block and Rest skip it).
+func targets_enemy() -> bool:
+	return false

@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bt8fg40pqmhy"
+path="res://.godot/imported/undertale-healing.mp3-29526dd4c625948d257198cae0442c56.mp3str"
+
+[deps]
+
+source_file="res://assets/Combat/sick tunes/undertale-healing.mp3"
+dest_files=["res://.godot/imported/undertale-healing.mp3-29526dd4c625948d257198cae0442c56.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

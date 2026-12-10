@@ -1,6 +1,51 @@
 [gd_scene format=3 uid="uid://bvledy7h4o442"]
 
 [ext_resource type="Script" uid="uid://lvebrba3418n" path="res://control.gd" id="1_0qrqu"]
+[ext_resource type="Script" uid="uid://bn7v10puyoxhw" path="res://combat_symbol.gd" id="2_gf131"]
+[ext_resource type="Script" uid="uid://bm84bntn1fxms" path="res://Combat_Stage.gd" id="2_irjls"]
+[ext_resource type="Texture2D" uid="uid://ukf5mw2w38uy" path="res://assets/Combat/Combat_Color_BG.jpg" id="3_m1vkf"]
+[ext_resource type="Script" uid="uid://2de43bg48p4f" path="res://CombatSubmenu.gd" id="3_sl17i"]
+[ext_resource type="Script" uid="uid://ds4e3cdi5jh6a" path="res://Combat_Orb.gd" id="3_vtmj2"]
+[ext_resource type="Texture2D" uid="uid://b4apruinbck80" path="res://assets/Combat/student_male_civilian.png" id="3_x76d4"]
+[ext_resource type="Script" uid="uid://y1e47b16y0lk" path="res://combatUI.gd" id="4_x5h4l"]
+[ext_resource type="SpriteFrames" uid="uid://codi6pswsp8x2" path="res://player_frames.tres.tres" id="5_3vhyp"]
+[ext_resource type="Script" uid="uid://dtggcj8g1tvto" path="res://Combat_Text.gd" id="5_sl17i"]
+[ext_resource type="Script" uid="uid://dna47pwpoh1e1" path="res://combat_transition.gd" id="5_vtmj2"]
+[ext_resource type="Texture2D" uid="uid://rkblbbx27mu0" path="res://assets/characters/debug_char.png" id="6_0efet"]
+[ext_resource type="FontFile" uid="uid://bu0jel3duale3" path="res://Connection-arMJ.otf" id="6_x5h4l"]
+[ext_resource type="Script" uid="uid://1najyxawcmig" path="res://Combat_DefeatBoom.gd" id="7_pp5u3"]
+[ext_resource type="AudioStream" uid="uid://nb805pa56i2b" path="res://assets/Combat/sick tunes/8-bit-punch.wav" id="7_r2yls"]
+[ext_resource type="Script" uid="uid://6gahbb0ujhrg" path="res://Combat_EnemyBar.gd" id="7_rx3wi"]
+[ext_resource type="AudioStream" uid="uid://bt8fg40pqmhy" path="res://assets/Combat/sick tunes/undertale-healing.mp3" id="8_7h64b"]
+[ext_resource type="Texture2D" uid="uid://dxc508jvr1gtc" path="res://boom.png" id="8_vsfrs"]
+[ext_resource type="Script" uid="uid://23hrwaqmu4f4" path="res://Combat_VFX.gd" id="9_fenkp"]
+[ext_resource type="Texture2D" uid="uid://ci0n36r3p3hd2" path="res://ded.png" id="9_suxjl"]
+[ext_resource type="Script" uid="uid://433fhuoj145a" path="res://Combat_Guards.gd" id="9_xlprx"]
+[ext_resource type="Script" uid="uid://dhrsg4p6u5m0v" path="res://Combat_IntentPanel.gd" id="10_67y2d"]
+[ext_resource type="Texture2D" uid="uid://d23dl55eblaot" path="res://assets/Combat/dean office/eea7100f-dd38-476c-8f2f-1ed2f6049918.jpg" id="10_mgmvo"]
+[ext_resource type="Texture2D" uid="uid://bfoqlelvoql3d" path="res://assets/Combat/battle anims/pixel-art-hit-effect-sheet.png" id="10_vwgfp"]
+[ext_resource type="AudioStream" uid="uid://bicismli2oi6w" path="res://assets/Combat/sick tunes/finale.mp3" id="11_g3ys6"]
+[ext_resource type="Texture2D" uid="uid://cxm7gvjclbay7" path="res://assets/Combat/battle anims/pixel-art-sparkle-sheet.png" id="11_wwiwe"]
+[ext_resource type="Texture2D" uid="uid://qgrmjpoie342" path="res://assets/Combat/battle anims/pixel-art-critical-hit-star-sheet (2).png" id="12_33us6"]
+[ext_resource type="Script" uid="uid://ciwwb4nmuwt7w" path="res://Combat_GuardOutline.gd" id="12_pamyf"]
+[ext_resource type="AudioStream" uid="uid://d0pvdfcp8wm3b" path="res://assets/Combat/sick tunes/explosion-small_t3_p+12_0.90x_8bit.wav" id="13_0efet"]
+[ext_resource type="Script" uid="uid://bv8pdaejkuu4j" path="res://Combat_SymbolWipe.gd" id="14_f7bhn"]
+[ext_resource type="Script" uid="uid://cbntfd2ee4qjg" path="res://Combat_Freeze.gd" id="15_wy2mt"]
+[ext_resource type="Script" uid="uid://b26sds37erj1h" path="res://Combat_TransitionOut.gd" id="17_lvpmx"]
+[ext_resource type="Script" uid="uid://ceqm873gqvl1k" path="res://Combat_Lightning.gd" id="17_qr5c2"]
+[ext_resource type="AudioStream" uid="uid://bm20e3wgeyit6" path="res://assets/Combat/sick tunes/sparkle.wav" id="18_0p0ur"]
+[ext_resource type="Texture2D" uid="uid://dfl4a6wg3rp6w" path="res://assets/Combat/battle anims/KERCHOW.png" id="18_euygc"]
+[ext_resource type="AudioStream" uid="uid://4yad84oi172d" path="res://assets/Combat/sick tunes/fallout-vats-lock.mp3" id="19_0p0ur"]
+[ext_resource type="AudioStream" uid="uid://dphoi6kf2k50v" path="res://assets/Combat/sick tunes/yarzur_ofc-sfx7-thunder-strike-324524.mp3" id="19_bosxy"]
+[ext_resource type="Script" uid="uid://b5s36ikr7i7ac" path="res://Combat_Music.gd" id="20_j3x6a"]
+[ext_resource type="AudioStream" uid="uid://cg6bghpqle558" path="res://assets/Combat/sick tunes/Combat_Start_1.mp3" id="21_05lyd"]
+[ext_resource type="AudioStream" uid="uid://duws6hxyo62h6" path="res://assets/Combat/sick tunes/Fanfare_1.mp3" id="22_pp5u3"]
+[ext_resource type="AudioStream" uid="uid://b3xes837qlash" path="res://assets/Combat/sick tunes/Combat_Lose_1.mp3" id="23_vsfrs"]
+[ext_resource type="Script" uid="uid://dju1g3oynp0n1" path="res://Combat_DefeatLol.gd" id="26_rstlu"]
+[ext_resource type="Texture2D" uid="uid://yurqy1qufm57" path="res://assets/Combat/battle anims/lol.png" id="27_gfksr"]
+[ext_resource type="Script" uid="uid://bkh5k58y7gxbk" path="res://Combat_TargetSelect.gd" id="34_bgrbw"]
+[ext_resource type="Script" uid="uid://b8am207lf6ker" path="res://Combat_TurnLock.gd" id="37_guwvq"]
+[ext_resource type="Texture2D" uid="uid://bhp7nlyx78c4x" path="res://assets/Combat/battle anims/heal-sheet.png" id="38_heal"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=854705914]
 
@@ -10,6 +55,40 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("1_0qrqu")
+
+[node name="Combat_Stage" type="Control" parent="Control" unique_id=501864248]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_irjls")
+background_texture = ExtResource("3_m1vkf")
+bg_width = 1.0
+bg_margin = Vector2(0, 0)
+background_color = Color(0.12156863, 0.12156863, 0.18039216, 0)
+player_texture = ExtResource("3_x76d4")
+player_frames = ExtResource("5_3vhyp")
+player_anim_speed = 0.57
+player_pos = Vector2(0.28, 1.12)
+player_height = 0.88
+enemy_texture = ExtResource("6_0efet")
+enemy_pos = Vector2(0.8, 0.76)
+enemy_height = 0.65
+flip_enemy = true
+hit_sound = ExtResource("7_r2yls")
+hit_volume_db = 1.0
+hit_pitch_variation = 10.0
+heal_sound = ExtResource("8_7h64b")
+pixel_art = true
+
+[node name="Combat_Guards" type="Control" parent="Control" unique_id=1945046862]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_xlprx")
+guard_a_texture = ExtResource("6_0efet")
+guard_b_texture = ExtResource("6_0efet")
+background_texture = ExtResource("10_mgmvo")
+boss_music = ExtResource("11_g3ys6")
 
 [node name="teacher" type="ProgressBar" parent="Control" unique_id=754072158]
 layout_mode = 0
@@ -54,3 +133,177 @@ horizontal_alignment = 1
 
 [node name="Timer" type="Timer" parent="Control" unique_id=1664100225]
 one_shot = true
+
+[node name="Combat_VFX" type="Control" parent="Control" unique_id=622331828]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("9_fenkp")
+hit_sheet = ExtResource("10_vwgfp")
+hit_rows = 3
+heal_sheet = ExtResource("38_heal")
+heal_columns = 4
+heal_rows = 6
+heal_frame_count = 23
+heal_play_time = 1.0
+defend_sheet = ExtResource("11_wwiwe")
+defend_rows = 2
+crit_sheet = ExtResource("12_33us6")
+crit_rows = 10
+crit_sound = ExtResource("13_0efet")
+
+[node name="Combat_Lightning" type="Control" parent="Control" unique_id=2055028759]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("17_qr5c2")
+sheet = ExtResource("18_euygc")
+columns = 7
+rows = 10
+frames_go_down = true
+padding = 4
+first_frame = 32
+frame_count = 33
+play_time = 0.65
+top_overshoot = 80.0
+height_percent = 1.65
+start_delay = 0.2
+strike_delay = 0.08
+pause_before_defeat = 0.5
+sound = ExtResource("19_bosxy")
+
+[node name="Combat_DefeatBoom" type="Control" parent="Control" unique_id=489434552]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_pp5u3")
+boom_sheet = ExtResource("8_vsfrs")
+columns = 5
+rows = 4
+dead_texture = ExtResource("9_suxjl")
+
+[node name="Combat_Symbol" type="Control" parent="Control" unique_id=1078180191]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_gf131")
+
+[node name="Combat_EnemyBar" type="Control" parent="Control" unique_id=427798849]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_rx3wi")
+margin = Vector2(0, 24)
+panel_color = Color(0.52156866, 1, 0.67058825, 1)
+outline_color = Color(0, 0.16470589, 0.050980393, 1)
+outline_width = 5.0
+track_color = Color(0.043137256, 0.09803922, 0, 0.8509804)
+bar_outline_color = Color(0, 0.16470589, 0.050980393, 1)
+appear_delay = 4.0
+font = ExtResource("6_x5h4l")
+name_color = Color(0, 0, 0, 1)
+
+[node name="Combat_IntentPanel" type="Control" parent="Control" unique_id=1362987640]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_67y2d")
+
+[node name="Combat_Orb" type="Control" parent="Control" unique_id=2112310121]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_vtmj2")
+orb_size = 115.0
+liquid_color = Color(0.52156866, 1, 0.67058825, 1)
+back_color = Color(0.042525522, 0.09921724, 2.4065375e-08, 0.8509804)
+outline_color = Color(0, 0, 0, 1)
+font = ExtResource("6_x5h4l")
+font_size = 40
+font_color = Color(0.9192522, 0.9192523, 0.9192521, 1)
+text_outline_color = Color(0, 0.16470589, 0.050980393, 1)
+
+[node name="Combat_GuardOutline" type="Control" parent="Control" unique_id=591208071]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_pamyf")
+radius_scale = 0.8
+guard_sound = ExtResource("18_0p0ur")
+
+[node name="Combat_Submenu" type="Control" parent="Control" unique_id=1463282091]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_sl17i")
+items = Array[String](["Normal Attack", "Heavy Attack", "Focus"])
+fill_color = Color(0.52156866, 1, 0.67058825, 1)
+outline_color = Color(0, 0.16470589, 0.050980393, 1)
+outline_width = 3
+corner_radius = 1
+font = ExtResource("6_x5h4l")
+text_color_selected = Color(0.011764706, 0.41960785, 0.13725491, 1)
+text_color_idle = Color(0, 0, 0, 0.9843137)
+select_sound = ExtResource("19_0p0ur")
+select_volume_db = 1.5
+
+[node name="Combat_UI" type="Node" parent="Control" unique_id=603852988]
+script = ExtResource("4_x5h4l")
+
+[node name="Combat_Text" type="Node" parent="Control" unique_id=232258796]
+script = ExtResource("5_sl17i")
+offset = Vector2(80, 0)
+align_with_submenu = false
+font = ExtResource("6_x5h4l")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Combat_DefeatLol" type="Control" parent="Control" unique_id=1301607099]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("26_rstlu")
+lol_texture = ExtResource("27_gfksr")
+fade_in_time = 5.5
+fade_out_time = 0.0
+on_top_of_enemy = true
+float_up = 0.0
+
+[node name="Combat_Transition" type="CanvasLayer" parent="Control" unique_id=709455001]
+script = ExtResource("5_vtmj2")
+
+[node name="Combat_TransitionOut" type="CanvasLayer" parent="Control" unique_id=1155202426]
+script = ExtResource("17_lvpmx")
+
+[node name="Combat_Wipe" type="CanvasLayer" parent="Control" unique_id=473771705]
+script = ExtResource("14_f7bhn")
+start_delay = 4.55
+grow_time = 0.15
+hold_time = 0.1
+hollow_time = 0.25
+circle_color = Color(0, 0.16470589, 0.050980393, 1)
+radius_margin = 0.49
+hide_transition_at_cover = false
+
+[node name="Combat_Freeze" type="CanvasLayer" parent="Control" unique_id=1081826344]
+script = ExtResource("15_wy2mt")
+hold_time = 3.0
+
+[node name="Combat_TargetSelect" type="Control" parent="Control" unique_id=1982665928]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("34_bgrbw")
+
+[node name="Combat_TurnLock" type="Control" parent="Control" unique_id=418028380]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("37_guwvq")
+
+[node name="Combat_Music" type="Node" parent="Control" unique_id=1009302433]
+script = ExtResource("20_j3x6a")
+battle_music = ExtResource("21_05lyd")
+fanfare = ExtResource("22_pp5u3")
+defeat_sound = ExtResource("23_vsfrs")
+start_delay = 3.5

@@ -46,6 +46,12 @@ var _battle_over := false
 func _ready() -> void:
 	student = GameState.student
 	enemies = _create_enemies()
+
+	var type: int = GameState.opponent_type if test_opponent == 0 else test_opponent - 1
+	var stage := get_node_or_null("Combat_Stage")
+	if stage and type < stage.enemy_textures.size():
+		stage.set_enemy_texture(stage.enemy_textures[type])
+
 	_target = enemies[0]
 
 	_bind_bar(student_bar, student)
@@ -261,6 +267,33 @@ func _on_move_pressed(move: Move) -> void:
 	timer.start(1.0)
 
 
+# --- Moves picked on the battle wheel (combatUI.gd) ------------------------------
+
+## One of the student's unlocked moves, found by name. null = not unlocked yet.
+func find_move(move_name: String) -> Move:
+	for m in moves:
+		if m.display_name == move_name:
+			return m
+	return null
+
+
+## Uses a move by name. If it can't be used (locked, recharging, already used),
+## the reason is shown and the player keeps their turn. Returns true if it was used.
+func try_move(move_name: String) -> bool:
+	if not _player_turn or _battle_over:
+		return false
+	var move := find_move(move_name)
+	if move == null:
+		label.text = "%s unlocks at Level %d." % [move_name, Student.unlock_level(move_name)]
+		return false
+	var reason := move.blocked_reason(student)
+	if reason != "":
+		label.text = reason
+		return false
+	_on_move_pressed(move)
+	return true
+
+
 # --- Enemy turns: one enemy per timer tick, then it is the player's turn ---------
 
 # Index of the next enemy that can still act this round, or -1 if everyone has acted.
@@ -346,6 +379,10 @@ func _on_debug_unlock() -> void:
 # --- End of battle ---------------------------------------------------------------
 
 func _end_battle(won: bool) -> void:
+	# A killing lightning strike plays first, then the defeat starts.
+	var lightning = get_node_or_null("Combat_Lightning")
+	if lightning and lightning.is_playing():
+		await lightning.finished
 	_battle_over = true
 	_refresh_buttons()
 	if won:
@@ -354,4 +391,7 @@ func _end_battle(won: bool) -> void:
 		label.text = "You collapsed. Game over."
 	# Short pause so the result can be read, then GameState decides where to go next.
 	await get_tree().create_timer(2.0).timeout
+	var transition_out := get_node_or_null("Combat_TransitionOut")
+	if transition_out:
+		await transition_out.play()
 	GameState.finish_battle(won)

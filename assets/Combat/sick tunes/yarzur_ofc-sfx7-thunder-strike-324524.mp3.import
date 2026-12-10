@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dphoi6kf2k50v"
+path="res://.godot/imported/yarzur_ofc-sfx7-thunder-strike-324524.mp3-1d56cc2b6a41f613607b8aff58c3b290.mp3str"
+
+[deps]
+
+source_file="res://assets/Combat/sick tunes/yarzur_ofc-sfx7-thunder-strike-324524.mp3"
+dest_files=["res://.godot/imported/yarzur_ofc-sfx7-thunder-strike-324524.mp3-1d56cc2b6a41f613607b8aff58c3b290.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
